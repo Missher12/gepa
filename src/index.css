@@ -1,0 +1,446 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-ui:
+      -apple-system,
+      BlinkMacSystemFont,
+      "PingFang SC",
+      "Microsoft YaHei",
+      "Noto Sans SC",
+      "Source Han Sans SC",
+      Arial,
+      sans-serif;
+    --font-sans: var(--font-ui);
+    --font-mono: var(--font-ui);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "zero" 0;
+
+    /* Nixtio × iOS 18 Glass Luminous Periwinkle, Pure-White & Obsidian Palette */
+    --color-white: #ffffff;
+    --color-black: #11131d;
+
+    --color-slate-950: #0a0c14;
+    --color-slate-900: #11131d;
+    --color-slate-800: #1e2235;
+    --color-slate-700: #373d54;
+    --color-slate-600: #59607a;
+    --color-slate-500: #737b94;
+    --color-slate-400: #9ba3bc;
+    --color-slate-300: #cdd3e6;
+    --color-slate-200: #e6e9f5;
+    --color-slate-100: #f2f4fb;
+    --color-slate-50: #f8f9fe;
+
+    /* Map Indigo tokens to Obsidian Primary & Soft Periwinkle Secondary */
+    --color-indigo-50: #eff1fe;
+    --color-indigo-100: #e0e4fd;
+    --color-indigo-200: #c7cefb;
+    --color-indigo-300: #a4b0f6;
+    --color-indigo-400: #7c8ced;
+    --color-indigo-500: #5e6fe0;
+    --color-indigo-600: #11131d;
+    --color-indigo-700: #23273a;
+
+    --color-emerald-50: #edf7f2;
+    --color-emerald-100: #d5efe2;
+    --color-emerald-500: #2f9e73;
+    --color-emerald-600: #248460;
+    --color-emerald-700: #1c6a4d;
+
+    --color-rose-50: #fef2f3;
+    --color-rose-500: #e35d6a;
+    --color-rose-600: #cc4452;
+    --color-rose-700: #a8323f;
+
+    --color-sky-500: #4c8bf5;
+    --color-cyan-500: #4f86d9;
+    --color-amber-500: #f2a43c;
+
+    --bento-canvas: #cdd5f4;
+    --nixtio-obsidian: #11131d;
+    --nixtio-periwinkle: #7c8ced;
+    --nixtio-cream: #fce8cb;
+
+    /* iOS 18 Multi-Layer Specular Edge Highlight Shadows */
+    --ios18-card-shadow:
+      0 18px 40px -22px rgba(68, 80, 146, 0.22),
+      0 4px 12px -4px rgba(17, 19, 29, 0.055),
+      inset 0 1.5px 0 0 rgba(255, 255, 255, 0.98),
+      inset 1px 0 0 0 rgba(255, 255, 255, 0.72),
+      inset 0 -1px 0 0 rgba(17, 19, 29, 0.065),
+      inset -1px 0 0 0 rgba(124, 140, 237, 0.08);
+    --ios18-card-shadow-hover:
+      0 24px 48px -20px rgba(68, 80, 146, 0.28),
+      0 6px 16px -4px rgba(17, 19, 29, 0.08),
+      inset 0 1.5px 0 0 rgba(255, 255, 255, 1),
+      inset 1px 0 0 0 rgba(255, 255, 255, 0.85),
+      inset 0 -1.5px 0 0 rgba(17, 19, 29, 0.09),
+      inset -1px 0 0 0 rgba(124, 140, 237, 0.14);
+  }
+
+  body {
+    background-color: var(--bento-canvas);
+    color: var(--color-slate-900);
+  }
+
+  body,
+  button,
+  input,
+  textarea,
+  select {
+    font-family: var(--font-ui);
+  }
+}
+
+@layer utilities {
+  .font-mono,
+  .numeric-text,
+  .table-number,
+  .order-number,
+  .phone-number,
+  .stat-number,
+  .date-number {
+    font-family: var(--font-ui) !important;
+    font-variant-numeric: lining-nums tabular-nums !important;
+    font-feature-settings: "zero" 0 !important;
+  }
+
+  /* Nixtio Dreamy Periwinkle-Lavender Outer Canvas Backdrop */
+  .mesh-bg,
+  .nixtio-backdrop {
+    background-color: #cbd3f4;
+    background-image:
+      radial-gradient(54% 58% at 10% 12%, rgba(188, 198, 245, 0.92) 0%, rgba(212, 219, 248, 0.45) 48%, transparent 78%),
+      radial-gradient(50% 52% at 88% 10%, rgba(233, 224, 218, 0.72) 0%, rgba(210, 214, 244, 0.35) 52%, transparent 80%),
+      radial-gradient(58% 58% at 86% 88%, rgba(169, 180, 242, 0.88) 0%, rgba(203, 211, 246, 0.4) 55%, transparent 82%),
+      radial-gradient(52% 52% at 14% 92%, rgba(201, 209, 246, 0.78) 0%, transparent 78%),
+      linear-gradient(135deg, #c7cff2 0%, #d9dff8 48%, #c6cdf1 100%);
+  }
+
+  /* Matching Login Backdrop */
+  .login-liquid-bg {
+    background-color: #cbd3f4;
+    background-image:
+      radial-gradient(52% 54% at 18% 16%, rgba(186, 197, 245, 0.88) 0%, rgba(216, 222, 249, 0.36) 52%, transparent 78%),
+      radial-gradient(52% 50% at 82% 14%, rgba(254, 232, 199, 0.72) 0%, rgba(226, 228, 248, 0.28) 54%, transparent 78%),
+      radial-gradient(56% 56% at 72% 88%, rgba(173, 185, 244, 0.82) 0%, rgba(210, 217, 247, 0.32) 55%, transparent 80%),
+      linear-gradient(140deg, #cfd6f5 0%, #e0e4f9 52%, #c7cff2 100%);
+  }
+
+  /* Outer Floating Frosted Translucent App Frame with iOS 18 Refractive Rim */
+  .nixtio-window-frame {
+    background: linear-gradient(
+      145deg,
+      rgba(241, 244, 253, 0.64) 0%,
+      rgba(235, 239, 252, 0.48) 100%
+    );
+    backdrop-filter: blur(28px) saturate(175%);
+    -webkit-backdrop-filter: blur(28px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+      0 32px 72px -24px rgba(58, 69, 128, 0.26),
+      0 8px 24px -8px rgba(48, 58, 110, 0.12),
+      inset 0 1.5px 0 0 rgba(255, 255, 255, 0.96),
+      inset 0 -1px 0 0 rgba(17, 19, 29, 0.06);
+  }
+
+  /* Slim Left Vertical Frosted Icon Rail */
+  .nixtio-icon-rail {
+    background: linear-gradient(
+      180deg,
+      rgba(245, 247, 254, 0.56) 0%,
+      rgba(237, 240, 252, 0.42) 100%
+    );
+  }
+
+  /* Pure-White Luminous Inner Stage with Warm Cream & Periwinkle Aura */
+  .nixtio-inner-stage {
+    background-color: #ffffff;
+    background-image:
+      radial-gradient(46% 42% at 78% 4%, rgba(253, 232, 198, 0.58) 0%, rgba(253, 238, 214, 0.22) 48%, transparent 76%),
+      radial-gradient(48% 54% at 88% 58%, rgba(190, 204, 250, 0.52) 0%, rgba(214, 223, 252, 0.24) 50%, transparent 78%),
+      radial-gradient(40% 42% at 16% 86%, rgba(235, 240, 253, 0.46) 0%, transparent 74%),
+      linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+    box-shadow:
+      -6px 0 24px -14px rgba(68, 79, 138, 0.14),
+      inset 0 1px 0 0 rgba(255, 255, 255, 1);
+  }
+
+  /* iOS 18 Glass Specular Cards with Subtle Backdrop-Blur Depth Shift */
+  .nixtio-card,
+  .bento-card,
+  .arch-panel,
+  .glass-card,
+  .liquid-glass-card,
+  .liquid-glass-panel {
+    position: relative;
+    background: linear-gradient(
+      158deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(250, 251, 255, 0.86) 60%,
+      rgba(246, 248, 254, 0.9) 100%
+    );
+    backdrop-filter: blur(20px) saturate(168%);
+    -webkit-backdrop-filter: blur(20px) saturate(168%);
+    border: 1px solid rgba(17, 19, 29, 0.07);
+    box-shadow: var(--ios18-card-shadow);
+    transition:
+      backdrop-filter 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      -webkit-backdrop-filter 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nixtio-card::after,
+  .bento-card::after,
+  .stat-glass-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(124, 140, 237, 0.18) 46%,
+      rgba(17, 19, 29, 0.08) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.72;
+    transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nixtio-card:hover,
+  .bento-card:hover {
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border-color: rgba(17, 19, 29, 0.11);
+    box-shadow: var(--ios18-card-shadow-hover);
+  }
+
+  .nixtio-card:hover::after,
+  .bento-card:hover::after,
+  .stat-glass-card:hover::after {
+    opacity: 1;
+  }
+
+  /* Stat Card with Dynamic iOS 18 Blur Transition & Specular Bevel */
+  .stat-glass-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+      152deg,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(249, 251, 255, 0.88) 58%,
+      rgba(244, 247, 254, 0.92) 100%
+    );
+    backdrop-filter: blur(22px) saturate(175%);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+    border: 1px solid rgba(17, 19, 29, 0.075);
+    box-shadow: var(--ios18-card-shadow);
+    transition:
+      backdrop-filter 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      -webkit-backdrop-filter 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .stat-glass-card:hover {
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border-color: rgba(17, 19, 29, 0.13);
+    box-shadow: var(--ios18-card-shadow-hover);
+  }
+
+  /* Nixtio Floating Bottom Command & Search Dock */
+  .nixtio-command-dock {
+    position: relative;
+    background: linear-gradient(
+      180deg,
+      rgba(241, 244, 252, 0.82) 0%,
+      rgba(246, 248, 254, 0.92) 100%
+    );
+    backdrop-filter: blur(22px) saturate(175%);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+      0 20px 44px -20px rgba(72, 84, 146, 0.22),
+      0 2px 10px -2px rgba(17, 19, 29, 0.05),
+      inset 0 1.5px 0 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 0 0 rgba(17, 19, 29, 0.06);
+    transition:
+      backdrop-filter 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nixtio-command-dock:focus-within {
+    backdrop-filter: blur(30px) saturate(195%);
+    -webkit-backdrop-filter: blur(30px) saturate(195%);
+    box-shadow:
+      0 24px 50px -18px rgba(72, 84, 146, 0.28),
+      0 3px 12px -2px rgba(17, 19, 29, 0.07),
+      inset 0 1.5px 0 0 rgba(255, 255, 255, 1);
+  }
+
+  /* Deep Obsidian Spotlight Surface */
+  .nestora-dark-card {
+    background: linear-gradient(155deg, #1a1e2e 0%, #11131d 60%, #0b0d14 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      0 20px 38px -16px rgba(17, 19, 29, 0.38),
+      inset 0 1.5px 0 0 rgba(255, 255, 255, 0.16),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.35);
+  }
+
+  /* Frosted Ticket Surface */
+  .pass-ticket-surface {
+    background:
+      radial-gradient(220px 150px at 94% 6%, rgba(190, 204, 250, 0.34), transparent 68%),
+      radial-gradient(200px 140px at 8% 96%, rgba(253, 232, 198, 0.34), transparent 70%),
+      linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 255, 0.92) 100%);
+    border: 1px solid rgba(17, 19, 29, 0.085);
+    box-shadow:
+      0 12px 28px -16px rgba(72, 84, 146, 0.18),
+      inset 0 1.5px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 0 rgba(17, 19, 29, 0.05);
+  }
+
+  /* Porcelain & Obsidian Exhibitor Credential Surface */
+  .pass-badge-surface {
+    background:
+      radial-gradient(220px 150px at 100% 100%, rgba(196, 208, 250, 0.32), transparent 72%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 249, 254, 0.92) 100%);
+    border: 1px solid rgba(17, 19, 29, 0.085);
+    box-shadow:
+      0 12px 26px -16px rgba(72, 84, 146, 0.18),
+      inset 0 1.5px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 0 rgba(17, 19, 29, 0.05);
+  }
+
+  /* Interactive Sub-Tile */
+  .bento-tile {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px) saturate(165%);
+    -webkit-backdrop-filter: blur(16px) saturate(165%);
+    border: 1px solid rgba(17, 19, 29, 0.075);
+    box-shadow:
+      0 6px 16px -10px rgba(72, 84, 146, 0.16),
+      inset 0 1.5px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 0 rgba(17, 19, 29, 0.05);
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      backdrop-filter 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .bento-tile:hover {
+    background: #ffffff;
+    backdrop-filter: blur(24px) saturate(190%);
+    -webkit-backdrop-filter: blur(24px) saturate(190%);
+    border-color: rgba(17, 19, 29, 0.14);
+    box-shadow:
+      0 12px 24px -12px rgba(72, 84, 146, 0.22),
+      inset 0 1.5px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 0 rgba(17, 19, 29, 0.08);
+  }
+
+  /* iOS 18 Liquid Glass Popover & Dropdown */
+  .liquid-glass-popover {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(34px) saturate(195%);
+    -webkit-backdrop-filter: blur(34px) saturate(195%);
+    border: 1px solid rgba(17, 19, 29, 0.09);
+    box-shadow:
+      0 24px 48px -16px rgba(58, 69, 128, 0.24),
+      0 4px 12px -4px rgba(17, 19, 29, 0.06),
+      inset 0 1.5px 0 0 rgba(255, 255, 255, 1);
+  }
+
+  /* Nixtio Signature Deep Obsidian Pill CTA */
+  .ios-glass-pill-active,
+  .nixtio-pill-dark {
+    background: linear-gradient(180deg, #1b1f31 0%, #11131d 100%);
+    box-shadow:
+      0 10px 22px -8px rgba(17, 19, 29, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .status-pill {
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="range"]),
+  select,
+  textarea {
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+::selection {
+  background: rgba(124, 140, 237, 0.22);
+  color: #11131d;
+}
+
+@keyframes scan {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(220px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes liquidOrbFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -14px, 0) scale(1.06); }
+}
+
+.liquid-orb-slow {
+  animation: liquidOrbFloat 14s ease-in-out infinite;
+}
+
+#reader video {
+  object-fit: cover !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+#reader {
+  border: none !important;
+}

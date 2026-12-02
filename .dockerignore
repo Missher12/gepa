@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-server
+.git
+.env*
+certs/
+data/images/
+.playwright-cli/
+.gstack/
+output/
+coverage/
+.DS_Store
+*.log
+fix_*.ts
+script.js
+unify.js
+unify.cjs

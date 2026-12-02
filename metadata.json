@@ -1,0 +1,8 @@
+{
+  "name": "FFACG",
+  "description": "充满设计感的活动与签到管理系统",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": []
+}

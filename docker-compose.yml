@@ -1,0 +1,58 @@
+services:
+  fitool-verify:
+    build: .
+    container_name: fitool-verify
+    restart: unless-stopped
+    stop_grace_period: 30s
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "5"
+    ports:
+      - "127.0.0.1:60020:60020"
+      - "127.0.0.1:60021:60021"
+    volumes:
+      - "${IMAGE_DATA_DIR:-/opt/Verify/data/images}:/app/data/images"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    pids_limit: 256
+    mem_limit: 768m
+    cpus: "1.5"
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid,nodev
+    environment:
+      NODE_ENV: production
+      API_PORT: 60021
+      DB_HOST: ${DB_HOST:-mysql}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME:-fitool_db}
+      DB_USER: ${DB_USER:-fitool_db}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD must be set}
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET must be set}
+      BUSINESS_PASSWORD_ENCRYPTION_KEY: ${BUSINESS_PASSWORD_ENCRYPTION_KEY:?BUSINESS_PASSWORD_ENCRYPTION_KEY must be set}
+      IDENTITY_VERIFICATION_RECEIPT_SECRET: ${IDENTITY_VERIFICATION_RECEIPT_SECRET:-}
+      TENCENTCLOUD_SECRET_ID: ${TENCENTCLOUD_SECRET_ID:-}
+      TENCENTCLOUD_SECRET_KEY: ${TENCENTCLOUD_SECRET_KEY:-}
+      TENCENTCLOUD_FACEID_REGION: ${TENCENTCLOUD_FACEID_REGION:-}
+      TENCENTCLOUD_FACEID_ENDPOINT: ${TENCENTCLOUD_FACEID_ENDPOINT:-faceid.tencentcloudapi.com}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://ffacg.missher.cn}
+    networks:
+      - default
+      - 1panel-network
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:60020/api/health >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+networks:
+  1panel-network:
+    external: true
