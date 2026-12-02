@@ -510,13 +510,13 @@ export default function Tickets() {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-h-full lg:h-full flex flex-col w-full px-0.5 pb-4 pt-1">
       <div className="nixtio-card rounded-[24px] flex-1 flex flex-col overflow-hidden">
         {/* Toolbar */}
-        <div className="p-3.5 md:p-4 border-b border-[#E6E9F5] flex flex-col xl:flex-row xl:items-center justify-between gap-3 xl:gap-0 bg-white/85 text-[#11131D]">
+        <div className="p-3.5 md:p-4 border-b border-white/75 flex flex-col xl:flex-row xl:items-center justify-between gap-3 xl:gap-0 bg-white/35 text-[#11131D]">
           <div className="md:hidden flex items-start justify-between gap-3">
             <div>
               <h1 className="text-base font-bold text-slate-900">赠票管理</h1>
               <p className="mt-0.5 text-xs text-slate-500">管理赠票与现场入场状态</p>
             </div>
-            <span className="inline-flex shrink-0 items-center rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-600">票务管理</span>
+            <span className="inline-flex shrink-0 items-center rounded-full liquid-glass-chip px-2.5 py-1 text-[11px] font-semibold text-[#11131D]">票务管理</span>
           </div>
           <div className="flex flex-col md:flex-row md:items-center gap-3">
             <select 
@@ -525,7 +525,7 @@ export default function Tickets() {
                 setSelectedEventId(e.target.value);
                 setNewTicket(prev => ({ ...prev, eventId: e.target.value }));
               }}
-              className="min-h-11 w-full md:w-64 shrink-0 bg-[#F8F9FE] border border-[#E6E9F5] text-slate-800 focus:border-indigo-500 focus:bg-white rounded-full text-sm font-medium px-4 py-2 outline-none transition-all appearance-none cursor-pointer truncate"
+              className="min-h-11 w-full md:w-64 shrink-0 liquid-glass-field text-slate-800 rounded-full text-sm font-medium px-4 py-2 outline-none appearance-none cursor-pointer truncate"
             >
               {eventsData.map(e => (
                 <option key={e.id} value={e.id}>{e.title}</option>
@@ -538,7 +538,7 @@ export default function Tickets() {
                 placeholder="搜索姓名 / 联系方式 / 证件号 / 赠票编号..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="min-h-11 w-full pl-10 pr-4 py-2 bg-[#F8F9FE] border border-[#E6E9F5] text-slate-800 focus:border-indigo-500 focus:bg-white rounded-full text-sm outline-none transition-all font-medium"
+                className="min-h-11 w-full pl-10 pr-4 py-2 liquid-glass-field text-slate-800 rounded-full text-sm outline-none font-medium"
               />
             </div>
           </div>
@@ -552,7 +552,6 @@ export default function Tickets() {
                 try {
                   await navigator.clipboard.writeText(url);
                 } catch {
-                  // Fallback for HTTP
                   const ta = document.createElement('textarea');
                   ta.value = url;
                   ta.style.position = 'fixed';
@@ -564,7 +563,7 @@ export default function Tickets() {
                 }
                 toast.success(event ? `已复制「${event.title}」的贵宾报名入口链接` : '已复制贵宾报名通道链接');
               }}
-              className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 border border-rose-200 shadow-sm"
+              className="px-3.5 py-2 liquid-glass-chip text-[#1A1F2C] text-xs font-semibold rounded-full flex items-center gap-1.5 cursor-pointer"
               title={selectedEventId ? `复制 ${systemSettings.guestPortalPath}/${selectedEventId}` : '请先选择活动'}
             >
               <LinkIcon className="w-3.5 h-3.5" />
@@ -573,7 +572,7 @@ export default function Tickets() {
             <button 
               onClick={simulateImport}
               disabled={Boolean(identityImportProgress)}
-              className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 border border-slate-200 shadow-sm disabled:opacity-60"
+              className="px-3.5 py-2 liquid-glass-chip text-[#1A1F2C] text-xs font-semibold rounded-full flex items-center gap-1.5 disabled:opacity-60 cursor-pointer"
             >
               {identityImportProgress ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
               {identityImportProgress ? `核验 ${identityImportProgress.done}/${identityImportProgress.total}` : '批量导入'}
@@ -585,29 +584,29 @@ export default function Tickets() {
               <Plus className="w-3.5 h-3.5" />
               新增赠票
             </button>
-            <div className="w-[1px] h-4 bg-slate-200 mx-1"></div>
-            <div className="px-3 py-1.5 bg-slate-50 text-slate-600 text-xs font-mono font-medium rounded-lg border border-slate-200 min-w-[80px] text-center tabular-nums">
+            <div className="w-[1px] h-4 bg-white/75 mx-1"></div>
+            <div className="px-3 py-1.5 liquid-glass-chip text-[#373D54] text-xs stat-number font-semibold rounded-full min-w-[80px] text-center">
               总计: {filtered.length}
             </div>
-            <div className="px-3 py-1.5 bg-emerald-50 text-emerald-600 text-xs font-mono font-medium rounded-lg border border-emerald-100 min-w-[90px] text-center tabular-nums">
+            <div className="px-3 py-1.5 bg-emerald-50/80 text-emerald-700 text-xs stat-number font-semibold rounded-full border border-emerald-200/80 min-w-[90px] text-center">
               已进场: {filtered.filter(s => s.status === 'entered').length}
             </div>
           </div>
           <div className="md:hidden space-y-2">
             <div className="grid grid-cols-2 gap-2">
-              <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
+              <div className="liquid-subcard px-3 py-2.5">
                 <p className="text-[11px] font-medium text-slate-500">赠票总数</p>
-                <p className="mt-0.5 text-lg font-bold tabular-nums text-slate-800">{filtered.length}</p>
+                <p className="mt-0.5 text-lg font-bold stat-number text-slate-800">{filtered.length}</p>
               </div>
-              <div className="rounded-xl border border-emerald-100 bg-emerald-50 px-3 py-2.5">
+              <div className="liquid-subcard px-3 py-2.5">
                 <p className="text-[11px] font-medium text-emerald-600">已进场</p>
-                <p className="mt-0.5 text-lg font-bold tabular-nums text-emerald-700">{filtered.filter(s => s.status === 'entered').length}</p>
+                <p className="mt-0.5 text-lg font-bold stat-number text-emerald-700">{filtered.filter(s => s.status === 'entered').length}</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsAddingMode(true)}
-                className="min-h-11 flex-1 rounded-xl bg-indigo-600 px-4 text-sm font-bold text-white shadow-sm transition-colors hover:bg-indigo-700"
+                className="min-h-11 flex-1 rounded-full nixtio-pill-dark px-4 text-sm font-bold text-white"
               >
                 <Plus className="mr-1.5 inline-block w-4 h-4" /> 新增赠票
               </button>
@@ -616,13 +615,13 @@ export default function Tickets() {
                 title="更多赠票操作"
                 aria-expanded={mobileActionsOpen}
                 onClick={() => setMobileActionsOpen(open => !open)}
-                className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition-colors hover:bg-slate-50"
+                className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-full liquid-glass-chip text-slate-600"
               >
                 <MoreHorizontal className="w-5 h-5" />
               </button>
             </div>
             {mobileActionsOpen && (
-              <div className="mt-2 grid gap-2 rounded-xl border border-slate-100 bg-slate-50 p-2">
+              <div className="mt-2 grid gap-2 liquid-subcard p-2">
                 <button
                   onClick={async () => {
                     if (!selectedEventId) { toast.error('请先选择一个活动'); return; }
@@ -637,11 +636,11 @@ export default function Tickets() {
                     toast.success(event ? `已复制「${event.title}」的贵宾报名入口链接` : '已复制贵宾报名通道链接');
                     setMobileActionsOpen(false);
                   }}
-                  className="min-h-11 rounded-lg border border-rose-200 bg-white px-3 text-left text-sm font-semibold text-rose-700"
+                  className="min-h-11 rounded-full liquid-glass-chip px-3 text-left text-sm font-semibold text-[#1A1F2C]"
                 >
                   <LinkIcon className="mr-2 inline-block w-4 h-4" /> 提取专属入口
                 </button>
-                <button disabled={Boolean(identityImportProgress)} onClick={() => { simulateImport(); setMobileActionsOpen(false); }} className="min-h-11 rounded-lg border border-slate-200 bg-white px-3 text-left text-sm font-semibold text-slate-700 disabled:opacity-60">
+                <button disabled={Boolean(identityImportProgress)} onClick={() => { simulateImport(); setMobileActionsOpen(false); }} className="min-h-11 rounded-full liquid-glass-chip px-3 text-left text-sm font-semibold text-slate-700 disabled:opacity-60">
                   {identityImportProgress ? <Loader2 className="mr-2 inline-block w-4 h-4 animate-spin" /> : <Upload className="mr-2 inline-block w-4 h-4" />} {identityImportProgress ? `核验 ${identityImportProgress.done}/${identityImportProgress.total}` : '批量导入'}
                 </button>
               </div>
@@ -650,7 +649,7 @@ export default function Tickets() {
         </div>
 
         {/* Data Grid */}
-        <div className="flex-1 overflow-auto bg-slate-50/50">
+        <div className="flex-1 overflow-auto bg-transparent">
           {filtered.length === 0 ? (
            <div className="flex flex-col items-center justify-center py-20 text-slate-400">
              <TicketIcon className="w-12 h-12 mb-4 opacity-50" />
@@ -736,7 +735,7 @@ export default function Tickets() {
 
               {/* Desktop Table View */}
               <table className="hidden lg:table w-full min-w-[800px] text-xs text-left table-fixed">
-                <thead className="text-[11px] text-slate-500 bg-white border-b border-slate-100 sticky top-0 z-10 font-semibold tracking-wider">
+                <thead className="text-[11px] text-slate-500 bg-white/35 border-b border-white/75 sticky top-0 z-10 font-semibold tracking-wider backdrop-blur-md">
                 <tr>
                   <th className="px-6 py-4 font-semibold w-24">序号</th>
                   <th className="px-6 py-4 font-semibold w-24">赠票编号</th>
@@ -748,61 +747,61 @@ export default function Tickets() {
                   <th className="px-6 py-4 font-semibold text-right w-40">操作</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100/50 bg-white shadow-sm">
+              <tbody className="divide-y divide-white/70 bg-transparent">
                 {paginatedData.map((t, index) => (
-                  <tr key={t.id} className="hover:bg-slate-50 transition-colors">
+                  <tr key={t.id} className="hover:bg-white/45 transition-colors">
                     <td className="px-6 py-4">
-                      <span className="px-2 py-0.5 rounded text-[11px] font-bold tracking-wider bg-slate-100 text-slate-600 border border-slate-200">
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider liquid-glass-chip text-slate-600 stat-number">
                         {systemSettings.ticketPrefix}{String((currentPage - 1) * pageSize + index + 1).padStart(4, '0')}
                       </span>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="text-[11px] font-mono font-bold tracking-wider text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100 shrink-0">{t.ticketNumber}</span>
+                      <span className="text-[11px] order-number font-bold tracking-wider text-[#11131D] liquid-glass-chip px-2.5 py-0.5 rounded-full shrink-0">{t.ticketNumber}</span>
                     </td>
                     <td className="px-6 py-4 font-semibold text-slate-800 text-xs">{t.name}</td>
-                    <td className="px-6 py-4 font-mono text-slate-500 text-xs">{t.phone}</td>
+                    <td className="px-6 py-4 phone-number text-slate-600 text-xs">{t.phone}</td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
                         {photoUrls[t.id] ? (
-                          <img src={photoUrls[t.id]} alt="avatar" className="w-8 h-8 rounded-full object-cover cursor-pointer hover:ring-2 hover:ring-indigo-500 transition-all shrink-0" onClick={() => setPhotoPreview(photoUrls[t.id])} />
+                          <img src={photoUrls[t.id]} alt="avatar" className="w-8 h-8 rounded-full object-cover cursor-pointer hover:ring-2 hover:ring-[#1B1F31]/40 transition-all shrink-0 border border-white/80" onClick={() => setPhotoPreview(photoUrls[t.id])} />
                         ) : (
-                          <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center shrink-0 border border-slate-200">
+                          <div className="w-8 h-8 rounded-full liquid-icon-tile flex items-center justify-center shrink-0">
                             <span className="text-[10px] text-slate-400 font-bold">无</span>
                           </div>
                         )}
                         <div className="flex flex-col gap-0.5">
                           <span className="text-[10px] text-slate-400 font-medium uppercase">{ID_LABELS[t.idType || 'idcard']}</span>
-                          <span className="font-mono text-slate-600 text-[13px]">{t.idNumber}</span>
+                          <span className="order-number text-slate-700 text-[13px]">{t.idNumber}</span>
                         </div>
                       </div>
                     </td>
                     <td className="px-6 py-4 text-center">
-                      <span className={`px-2 py-0.5 rounded-md text-[11px] font-semibold tracking-wide ${t.entryMode === 'single' ? 'bg-blue-50 text-blue-600 border border-blue-100' : 'bg-purple-50 text-purple-600 border border-purple-100'}`}>
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide liquid-glass-chip text-[#373D54]">
                         {t.entryMode === 'single' ? '单次入场' : '多次入场'}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-slate-500 font-mono text-[13px] text-center">{t.entryDate ? `${t.entryDate.slice(5)}${(t as any).entryDateEnd && (t as any).entryDateEnd !== t.entryDate ? ` → ${(t as any).entryDateEnd.slice(5)}` : ''}` : '-'}</td>
+                    <td className="px-6 py-4 text-slate-500 date-number text-[13px] text-center">{t.entryDate ? `${t.entryDate.slice(5)}${(t as any).entryDateEnd && (t as any).entryDateEnd !== t.entryDate ? ` → ${(t as any).entryDateEnd.slice(5)}` : ''}` : '-'}</td>
                     <td className="px-6 py-4 text-right">
                       <div className="flex items-center justify-end gap-2">
                         {t.status === 'entered' ? (
                           <button
                             onClick={() => handleToggleStatus(t.id, t.status)}
-                            className="w-[84px] bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border border-emerald-200 px-0 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-center gap-1.5 shadow-sm shrink-0"
+                            className="w-[84px] bg-emerald-50/80 text-emerald-700 hover:bg-emerald-100/80 border border-emerald-200/80 px-0 py-1.5 rounded-full text-xs font-medium transition-colors flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
                           >
                             {t.entryMode === 'multiple' ? (CIRCLED[Math.min(getScanCount(t.id), 20) - 1] || `${getScanCount(t.id)}`) : <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />} {t.entryMode === 'multiple' ? `已入场${getScanCount(t.id)}次` : '已入场'}
                           </button>
                         ) : (
                           <button
                             onClick={() => handleToggleStatus(t.id, t.status)}
-                            className="w-[84px] bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm border border-transparent px-0 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-center gap-1.5 shrink-0"
+                            className="w-[84px] nixtio-pill-dark text-white px-0 py-1.5 rounded-full text-xs font-medium flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
                           >
                             <TicketIcon className="w-3.5 h-3.5 shrink-0" /> 待入场
                           </button>
                         )}
-                        <button onClick={() => startEdit(t)} className="text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 p-1.5 rounded-lg transition-colors" title="编辑">
+                        <button onClick={() => startEdit(t)} className="text-slate-400 hover:text-[#11131D] hover:bg-white/65 p-1.5 rounded-full transition-colors cursor-pointer" title="编辑">
                           <Pencil className="w-3.5 h-3.5" />
                         </button>
-                        <button onClick={() => handleDelete(t.id)} className="text-slate-400 hover:text-rose-600 hover:bg-rose-50 p-1.5 rounded-lg transition-colors">
+                        <button onClick={() => handleDelete(t.id)} className="text-slate-400 hover:text-rose-600 hover:bg-rose-50/80 p-1.5 rounded-full transition-colors cursor-pointer">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
@@ -817,23 +816,23 @@ export default function Tickets() {
         
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="p-4 border-t border-slate-100 bg-white flex justify-between items-center text-sm">
-            <span className="text-slate-500 font-medium text-xs">
+          <div className="p-4 border-t border-white/75 bg-white/35 flex justify-between items-center text-sm">
+            <span className="text-slate-500 font-medium text-xs stat-number">
               共 {filtered.length} 条数据</span>
             <div className="flex gap-1.5">
               <button
                 onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                 disabled={currentPage === 1}
-                className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-xs transition-colors"
+                className="px-3.5 py-1.5 rounded-full liquid-glass-chip text-slate-600 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-xs cursor-pointer"
               >
                 上一页</button>
-              <div className="flex items-center px-3 font-mono text-xs font-bold text-slate-700 bg-slate-50 rounded-lg">
+              <div className="flex items-center px-3 stat-number text-xs font-bold text-slate-700 liquid-glass-chip rounded-full">
                 {currentPage} / {totalPages}
               </div>
               <button
                 onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                 disabled={currentPage === totalPages}
-                className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-xs transition-colors"
+                className="px-3.5 py-1.5 rounded-full liquid-glass-chip text-slate-600 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-xs cursor-pointer"
               >
                 下一页</button>
             </div>

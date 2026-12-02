@@ -30,13 +30,13 @@ export default function DigitScroll({ value, className, delay = 0 }: DigitScroll
 
   return (
     <span
-      className={cn('inline-flex items-baseline stat-number leading-none', className)}
+      className={cn('inline-flex items-center stat-number leading-none', className)}
       aria-label={String(value)}
     >
       {tokens.map((token, idx) => {
         if (token.kind === 'static') {
           return (
-            <span key={token.key} aria-hidden="true" className="inline-block leading-none">
+            <span key={token.key} aria-hidden="true" className="inline-flex h-[1.2em] items-center leading-none">
               {token.value}
             </span>
           );
@@ -48,7 +48,7 @@ export default function DigitScroll({ value, className, delay = 0 }: DigitScroll
           <span
             key={token.key}
             aria-hidden="true"
-            className="inline-block h-[1em] overflow-hidden align-baseline relative"
+            className="inline-block h-[1.2em] overflow-hidden align-middle relative"
           >
             <motion.span
               initial={prefersReducedMotion ? false : { y: '0%' }}
@@ -58,16 +58,16 @@ export default function DigitScroll({ value, className, delay = 0 }: DigitScroll
                   ? { duration: 0 }
                   : {
                       type: 'spring',
-                      stiffness: 170,
-                      damping: 22,
-                      mass: 0.9,
-                      delay: delay + idx * 0.045,
+                      stiffness: 320,
+                      damping: 30,
+                      mass: 0.72,
+                      delay: delay + idx * 0.025,
                     }
               }
               className="flex flex-col will-change-transform"
             >
               {DIGITS.map((d) => (
-                <span key={d} className="h-[1em] leading-none flex items-center justify-center">
+                <span key={d} className="h-[1.2em] shrink-0 leading-none flex items-center justify-center">
                   {d}
                 </span>
               ))}

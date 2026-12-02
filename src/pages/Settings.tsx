@@ -69,10 +69,10 @@ function roleLabelFor(role: string, selectedRole: string) {
 }
 
 const IOS_INPUT_CLASS =
-  'w-full h-10.5 bg-white/90 border border-[#E2E6EE] text-[#1A1F2C] px-4 rounded-2xl focus:bg-white focus:border-[#4B5568]/50 focus:ring-4 focus:ring-[#4B5568]/10 outline-none transition-all text-[13px] font-medium placeholder:text-[#98A0B3]';
+  'w-full h-10.5 liquid-glass-field text-[#1A1F2C] px-4 rounded-2xl outline-none text-[13px] font-medium placeholder:text-[#98A0B3]';
 
 const IOS_NUM_INPUT_CLASS =
-  'w-full h-10.5 bg-white/90 border border-[#E2E6EE] text-[#1A1F2C] px-4 rounded-2xl focus:bg-white focus:border-[#4B5568]/50 focus:ring-4 focus:ring-[#4B5568]/10 outline-none transition-all text-[13px] font-semibold stat-number placeholder:text-[#98A0B3]';
+  'w-full h-10.5 liquid-glass-field text-[#1A1F2C] px-4 rounded-2xl outline-none text-[13px] font-semibold stat-number placeholder:text-[#98A0B3]';
 
 function GlassSwitch({
   checked,
@@ -95,7 +95,7 @@ function GlassSwitch({
           onChange(e.target.checked);
         }}
       />
-      <div className="w-[46px] h-[26px] bg-[#DCE0E9] peer-focus:outline-none rounded-full peer transition-colors duration-200 peer-checked:bg-[#2C3242] after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-[20px] after:w-[20px] after:shadow-[0_2px_6px_rgba(17,19,29,0.2)] after:transition-transform after:duration-200 peer-checked:after:translate-x-[20px]" />
+      <div className="w-[46px] h-[26px] liquid-glass-track peer-focus:outline-none rounded-full peer transition-colors duration-200 peer-checked:bg-[#1B1F31] peer-checked:border-[#1B1F31] after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-[20px] after:w-[20px] after:shadow-[0_2px_6px_rgba(17,19,29,0.22)] after:transition-transform after:duration-200 peer-checked:after:translate-x-[20px]" />
     </label>
   );
 }
@@ -293,7 +293,7 @@ export default function Settings() {
           <select
             value={activeTab}
             onChange={(e) => setActiveTab(e.target.value)}
-            className="min-w-0 max-w-[65%] flex-1 rounded-full border border-[#DCE0E9] bg-white px-3.5 py-2 text-[13px] font-semibold text-[#1A1F2C] outline-none focus:border-[#4B5568] sm:w-[180px] sm:flex-none"
+            className="min-w-0 max-w-[65%] flex-1 rounded-full liquid-glass-field px-3.5 py-2 text-[13px] font-semibold text-[#1A1F2C] outline-none sm:w-[180px] sm:flex-none"
           >
             <optgroup label="偏好与基础">
               <option value="system">偏好与基础</option>
@@ -331,13 +331,13 @@ export default function Settings() {
             { id: 'api_status', label: '运行状态', icon: Gauge },
           ].map((tab) => (
             <React.Fragment key={tab.id}>
-              {tab.dividerBefore && <div className="w-px h-5 bg-[#E2E6EE] mx-1 shrink-0" />}
+              {tab.dividerBefore && <div className="w-px h-5 bg-white/80 mx-1 shrink-0 shadow-[1px_0_0_rgba(17,19,29,0.06)]" />}
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full text-[13px] transition-all focus:outline-none whitespace-nowrap shrink-0 cursor-pointer ${activeTab === tab.id ? 'nixtio-pill-dark text-white font-semibold' : 'text-[#5A6275] hover:text-[#1A1F2C] hover:bg-[#F1F3F7] font-medium'}`}
+                className={`flex items-center gap-2 px-4 py-2 rounded-full text-[13px] transition-all focus:outline-none whitespace-nowrap shrink-0 cursor-pointer ${activeTab === tab.id ? 'nixtio-pill-dark text-white font-semibold' : 'text-[#5A6275] hover:text-[#1A1F2C] hover:bg-white/55 font-medium'}`}
               >
                 <tab.icon className="w-4 h-4 shrink-0" />
                 {tab.label}
@@ -383,8 +383,8 @@ export default function Settings() {
                     {/* Left Column (7/12): Brand & Domain + Rate Limits */}
                     <div className="xl:col-span-7 flex flex-col gap-5">
                       <section className="nixtio-card rounded-[26px] p-5 sm:p-6 flex flex-col gap-5">
-                        <div className="flex items-center gap-3 pb-3.5 border-b border-[#EFF1F6]">
-                          <div className="w-9 h-9 rounded-2xl bg-[#F1F3F7] border border-[#E5E8F0] text-[#4B5568] flex items-center justify-center shrink-0">
+                        <div className="flex items-center gap-3 pb-3.5 border-b border-white/75">
+                          <div className="w-9 h-9 rounded-2xl liquid-icon-tile text-[#4B5568] flex items-center justify-center shrink-0">
                             <Monitor className="w-4 h-4" />
                           </div>
                           <div>
@@ -416,9 +416,9 @@ export default function Settings() {
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          <div className="flex items-center justify-between gap-3 py-2 border-y border-[#F1F4FA]">
+                          <div className="liquid-subcard p-3.5 flex items-center justify-between gap-3">
                             <div className="flex items-center gap-3 min-w-0">
-                              <div className="w-10 h-10 rounded-xl bg-[#F5F7FD] border border-[#E2E7F4] flex items-center justify-center overflow-hidden shrink-0">
+                              <div className="w-10 h-10 rounded-xl liquid-icon-tile flex items-center justify-center overflow-hidden shrink-0">
                                 {systemLogoPreview ? (
                                   <img src={systemLogoPreview} alt="Logo" className="w-full h-full object-contain p-1" />
                                 ) : (
@@ -430,7 +430,7 @@ export default function Settings() {
                                 <p className="text-[11px] text-[#737B94] truncate">PNG / WEBP 透明底</p>
                               </div>
                             </div>
-                            <label className="cursor-pointer px-3.5 py-1.5 rounded-full bg-[#F1F3F7] hover:bg-[#E5E8F0] text-[#2C3242] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shrink-0">
+                            <label className="cursor-pointer px-3.5 py-1.5 rounded-full liquid-glass-chip text-[#2C3242] text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
                               <Upload className="w-3.5 h-3.5" />
                               上传
                               <input
@@ -442,9 +442,9 @@ export default function Settings() {
                             </label>
                           </div>
 
-                          <div className="flex items-center justify-between gap-3 py-2 border-y border-[#EFF1F6]">
+                          <div className="liquid-subcard p-3.5 flex items-center justify-between gap-3">
                             <div className="flex items-center gap-3 min-w-0">
-                              <div className="w-10 h-10 rounded-xl bg-[#F5F7FA] border border-[#E2E6EE] flex items-center justify-center overflow-hidden shrink-0">
+                              <div className="w-10 h-10 rounded-xl liquid-icon-tile flex items-center justify-center overflow-hidden shrink-0">
                                 {systemFaviconPreview ? (
                                   <img src={systemFaviconPreview} alt="Favicon" className="w-full h-full object-contain p-1" />
                                 ) : (
@@ -456,7 +456,7 @@ export default function Settings() {
                                 <p className="text-[11px] text-[#7A8296] truncate stat-number">建议 64 × 64</p>
                               </div>
                             </div>
-                            <label className="cursor-pointer px-3.5 py-1.5 rounded-full bg-[#F1F3F7] hover:bg-[#E5E8F0] text-[#2C3242] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shrink-0">
+                            <label className="cursor-pointer px-3.5 py-1.5 rounded-full liquid-glass-chip text-[#2C3242] text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
                               <Upload className="w-3.5 h-3.5" />
                               上传
                               <input
@@ -472,8 +472,8 @@ export default function Settings() {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div className="sm:col-span-2">
                             <label className="block text-xs font-semibold text-[#4E566E] mb-1.5">对外展示主域名</label>
-                            <div className="flex items-center rounded-2xl bg-white/90 border border-[#E2E7F4] focus-within:border-[#2563EB]/55 focus-within:ring-4 focus-within:ring-[#2563EB]/10 overflow-hidden transition-all">
-                              <span className="px-3.5 h-10.5 bg-[#F4F6FB] border-r border-[#E2E7F4] text-xs font-semibold text-[#59607A] flex items-center shrink-0">
+                            <div className="flex items-center rounded-2xl liquid-glass-field overflow-hidden">
+                              <span className="px-3.5 h-10.5 bg-white/35 border-r border-white/75 text-xs font-semibold text-[#59607A] flex items-center shrink-0">
                                 https://
                               </span>
                               <input
@@ -535,9 +535,9 @@ export default function Settings() {
 
                       {/* Rate Limits */}
                       <section className="nixtio-card rounded-[26px] p-5 sm:p-6 flex flex-col gap-4">
-                        <div className="flex items-center justify-between pb-3.5 border-b border-[#EFF1F6]">
+                        <div className="flex items-center justify-between pb-3.5 border-b border-white/75">
                           <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-2xl bg-[#F1F3F7] border border-[#E5E8F0] text-[#4B5568] flex items-center justify-center shrink-0">
+                            <div className="w-9 h-9 rounded-2xl liquid-icon-tile text-[#4B5568] flex items-center justify-center shrink-0">
                               <Gauge className="w-4 h-4" />
                             </div>
                             <div>
@@ -554,7 +554,7 @@ export default function Settings() {
                             { label: '管理写入', key: 'rateLimitWrite' as const, min: 10, max: 200, fallback: 60 },
                             { label: '查询接口', key: 'rateLimitLookup' as const, min: 10, max: 200, fallback: 40 },
                           ].map((item) => (
-                            <div key={item.key} className="flex flex-col gap-1.5">
+                            <div key={item.key} className="liquid-subcard p-3 flex flex-col gap-1.5">
                               <div className="flex items-center justify-between">
                                 <label className="text-xs font-semibold text-[#4E566E]">{item.label}</label>
                                 <span className="text-[11px] font-semibold text-[#4B5568] stat-number">
@@ -577,8 +577,8 @@ export default function Settings() {
 
                     {/* Right Column (5/12): Security Switches + Timing & Export Controls */}
                     <section className="xl:col-span-5 nixtio-card rounded-[26px] p-5 sm:p-6 flex flex-col gap-5">
-                      <div className="flex items-center gap-3 pb-3.5 border-b border-[#EFF1F6]">
-                        <div className="w-9 h-9 rounded-2xl bg-[#F1F3F7] border border-[#E5E8F0] text-[#4B5568] flex items-center justify-center shrink-0">
+                      <div className="flex items-center gap-3 pb-3.5 border-b border-white/75">
+                        <div className="w-9 h-9 rounded-2xl liquid-icon-tile text-[#4B5568] flex items-center justify-center shrink-0">
                           <Shield className="w-4 h-4" />
                         </div>
                         <div>
@@ -587,7 +587,7 @@ export default function Settings() {
                         </div>
                       </div>
 
-                      <div className="divide-y divide-[#EEF1F8]">
+                      <div className="divide-y divide-white/70">
                         <div className="py-3 first:pt-0 flex items-center justify-between gap-4">
                           <div className="min-w-0">
                             <h4 className="font-semibold text-[#11131D] text-sm">启用自定义 UID</h4>
@@ -649,7 +649,7 @@ export default function Settings() {
                         </div>
                       </div>
 
-                      <div className="pt-4 border-t border-[#EEF1F8] grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="pt-4 border-t border-white/75 grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block text-xs font-semibold text-[#4E566E] mb-1.5">多次入场冷却 (分钟)</label>
                           <input
@@ -684,7 +684,7 @@ export default function Settings() {
                         </div>
                         <div>
                           <label className="block text-xs font-semibold text-[#4E566E] mb-1.5">数据报表导出格式</label>
-                          <div className="h-10.5 px-4 rounded-2xl bg-[#F4F6FB] border border-[#E2E7F4] text-[#4E566E] text-[13px] font-semibold flex items-center">
+                          <div className="h-10.5 px-4 rounded-2xl liquid-glass-field text-[#4E566E] text-[13px] font-semibold flex items-center">
                             Standard CSV (.csv)
                           </div>
                           <p className="text-[11px] text-[#737B94] mt-1">导出数据固定为 CSV</p>
@@ -727,8 +727,8 @@ export default function Settings() {
                     <div className="w-full lg:w-[440px] xl:w-[480px] shrink-0">
                       {activeTab === 'exhibitor_portal' && (
                         <section className="nixtio-card rounded-[26px] p-5 sm:p-6 flex flex-col gap-4">
-                          <div className="flex items-center gap-3 pb-3.5 border-b border-[#EEF1F8]">
-                            <div className="w-9 h-9 rounded-2xl bg-[#EEF4FF] text-[#2563EB] flex items-center justify-center shrink-0">
+                          <div className="flex items-center gap-3 pb-3.5 border-b border-white/75">
+                            <div className="w-9 h-9 rounded-2xl liquid-icon-tile text-[#4B5568] flex items-center justify-center shrink-0">
                               <Layout className="w-4 h-4" />
                             </div>
                             <div>
@@ -793,7 +793,7 @@ export default function Settings() {
                             <div>
                               <div className="flex items-center justify-between mb-1.5">
                                 <label className="text-xs font-semibold text-[#4E566E]">入口 Logo</label>
-                                <label className="text-xs text-[#2563EB] font-semibold cursor-pointer hover:underline">
+                                <label className="text-xs text-[#2C3242] font-semibold cursor-pointer hover:underline">
                                   上传图片
                                   <input type="file" accept="image/*" className="hidden" onChange={(event) => void handleSettingsImageUpload(event, 'portalLogo')} />
                                 </label>
@@ -818,17 +818,17 @@ export default function Settings() {
                                 type="text"
                                 value={settings.portalBackground || ''}
                                 onChange={e => setSettings({ ...settings, portalBackground: e.target.value })}
-                                placeholder="留空使用默认浅灰渐变"
+                                placeholder="留空使用默认透明质感"
                                 className={IOS_INPUT_CLASS}
                               />
                             </div>
                           </div>
 
-                          <div className="pt-3 border-t border-[#EEF1F8]">
+                          <div className="pt-3 border-t border-white/75">
                             <label className="block text-xs font-semibold text-[#4E566E] mb-2">访问路径 (URL Path)</label>
                             <div className="flex flex-col gap-2 sm:flex-row sm:gap-0">
                               <div
-                                className="flex min-h-11 w-full items-center rounded-xl border border-[#DCE2F0] bg-[#F4F6FB] px-3 text-[11px] text-[#64748B] sm:w-auto sm:max-w-[180px] sm:shrink-0 sm:rounded-r-none sm:border-r-0"
+                                className="flex min-h-11 w-full items-center rounded-xl liquid-glass-chip px-3 text-[11px] text-[#64748B] sm:w-auto sm:max-w-[180px] sm:shrink-0 sm:rounded-r-none sm:border-r-0"
                                 title={settings.customDomain ? (settings.customDomain.startsWith('http') ? settings.customDomain : 'https://' + settings.customDomain) : window.location.origin}
                               >
                                 <span className="truncate w-full block">
@@ -839,9 +839,9 @@ export default function Settings() {
                                 type="text"
                                 value={settings.portalPath || ''}
                                 onChange={e => setSettings({ ...settings, portalPath: e.target.value.startsWith('/') ? e.target.value : `/${e.target.value}` })}
-                                className="min-w-0 flex-1 min-h-11 bg-white border border-[#DCE2F0] text-[#11131D] px-3.5 py-2.5 rounded-xl sm:rounded-none focus:border-[#2C3242]/50 outline-none text-[13px] font-semibold"
+                                className="min-w-0 flex-1 min-h-11 liquid-glass-field text-[#11131D] px-3.5 py-2.5 rounded-xl sm:rounded-none outline-none text-[13px] font-semibold"
                               />
-                              <span className="flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-xl border border-[#DCE2F0] bg-[#F4F6FB] px-3 text-xs font-semibold text-[#4E566E] sm:rounded-l-none sm:border-l-0">
+                              <span className="flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-xl liquid-glass-chip px-3 text-xs font-semibold text-[#4E566E] sm:rounded-l-none sm:border-l-0">
                                 /:id
                               </span>
                             </div>
@@ -851,7 +851,7 @@ export default function Settings() {
                                 target="_blank"
                                 rel="noreferrer"
                                 onClick={e => { if (!eventsData.length) { e.preventDefault(); toast.error('请先在活动管理中创建一个活动'); } }}
-                                className="w-full inline-flex items-center justify-center gap-1.5 bg-[#F1F3F7] hover:bg-[#E5E8F0] text-[#1A1F2C] border border-[#E2E6EE] text-xs font-semibold py-2.5 rounded-full transition-colors"
+                                className="w-full inline-flex items-center justify-center gap-1.5 liquid-glass-chip text-[#1A1F2C] text-xs font-semibold py-2.5 rounded-full"
                               >
                                 <ExternalLink className="w-3.5 h-3.5 text-[#4B5568]" />
                                 {eventsData.length > 0 ? '在新标签页中预览展商入口' : '暂无活动，请先创建活动'}
@@ -863,8 +863,8 @@ export default function Settings() {
 
                       {activeTab === 'guest_portal' && (
                         <section className="nixtio-card rounded-[26px] p-5 sm:p-6 flex flex-col gap-4">
-                          <div className="flex items-center gap-3 pb-3.5 border-b border-[#EEF1F8]">
-                            <div className="w-9 h-9 rounded-2xl bg-[#F1F3F7] border border-[#E5E8F0] text-[#4B5568] flex items-center justify-center shrink-0">
+                          <div className="flex items-center gap-3 pb-3.5 border-b border-white/75">
+                            <div className="w-9 h-9 rounded-2xl liquid-icon-tile text-[#4B5568] flex items-center justify-center shrink-0">
                               <Ticket className="w-4 h-4" />
                             </div>
                             <div>
@@ -920,11 +920,11 @@ export default function Settings() {
                             />
                           </div>
 
-                          <div className="pt-3 border-t border-[#EEF1F8]">
+                          <div className="pt-3 border-t border-white/75">
                             <label className="block text-xs font-semibold text-[#4E566E] mb-2">访问路径 (URL Path)</label>
                             <div className="flex flex-col gap-2 sm:flex-row sm:gap-0">
                               <div
-                                className="flex min-h-11 w-full items-center rounded-xl border border-[#DCE2F0] bg-[#F4F6FB] px-3 text-[11px] text-[#64748B] sm:w-auto sm:max-w-[180px] sm:shrink-0 sm:rounded-r-none sm:border-r-0"
+                                className="flex min-h-11 w-full items-center rounded-xl liquid-glass-chip px-3 text-[11px] text-[#64748B] sm:w-auto sm:max-w-[180px] sm:shrink-0 sm:rounded-r-none sm:border-r-0"
                                 title={settings.customDomain ? (settings.customDomain.startsWith('http') ? settings.customDomain : 'https://' + settings.customDomain) : window.location.origin}
                               >
                                 <span className="truncate w-full block">
@@ -935,9 +935,9 @@ export default function Settings() {
                                 type="text"
                                 value={settings.guestPortalPath || ''}
                                 onChange={e => setSettings({ ...settings, guestPortalPath: e.target.value.startsWith('/') ? e.target.value : `/${e.target.value}` })}
-                                className="min-w-0 flex-1 min-h-11 bg-white border border-[#DCE2F0] text-[#11131D] px-3.5 py-2.5 rounded-xl sm:rounded-none focus:border-[#2C3242]/50 outline-none text-[13px] font-semibold"
+                                className="min-w-0 flex-1 min-h-11 liquid-glass-field text-[#11131D] px-3.5 py-2.5 rounded-xl sm:rounded-none outline-none text-[13px] font-semibold"
                               />
-                              <span className="flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-xl border border-[#DCE2F0] bg-[#F4F6FB] px-3 text-xs font-semibold text-[#4E566E] sm:rounded-l-none sm:border-l-0">
+                              <span className="flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-xl liquid-glass-chip px-3 text-xs font-semibold text-[#4E566E] sm:rounded-l-none sm:border-l-0">
                                 /:id
                               </span>
                             </div>
@@ -947,7 +947,7 @@ export default function Settings() {
                                 target="_blank"
                                 rel="noreferrer"
                                 onClick={e => { if (!eventsData.length) { e.preventDefault(); toast.error('请先在活动管理中创建一个活动'); } }}
-                                className="w-full inline-flex items-center justify-center gap-1.5 bg-[#F1F3F7] hover:bg-[#E5E8F0] text-[#1A1F2C] border border-[#E2E6EE] text-xs font-semibold py-2.5 rounded-full transition-colors"
+                                className="w-full inline-flex items-center justify-center gap-1.5 liquid-glass-chip text-[#1A1F2C] text-xs font-semibold py-2.5 rounded-full"
                               >
                                 <ExternalLink className="w-3.5 h-3.5 text-[#4B5568]" />
                                 {eventsData.length > 0 ? '在新标签页中预览赠票入口' : '暂无活动，请先创建活动'}
@@ -959,14 +959,14 @@ export default function Settings() {
                     </div>
 
                     {/* Sandboxed Live Preview Frame */}
-                    <div className="relative hidden h-[calc(100dvh-12rem)] min-h-[560px] max-h-[720px] min-w-0 flex-1 flex-col overflow-hidden rounded-[28px] border border-[#DCE2F0] bg-[#F5F7FD] shadow-[0_18px_40px_-24px_rgba(17,19,29,0.22)] lg:sticky lg:top-6 lg:flex">
-                      <div className="h-12 shrink-0 bg-white/90 flex items-center px-4 gap-3 border-b border-[#E6E9F5] relative z-10">
+                    <div className="relative hidden h-[calc(100dvh-12rem)] min-h-[560px] max-h-[720px] min-w-0 flex-1 flex-col overflow-hidden rounded-[26px] nixtio-card lg:sticky lg:top-6 lg:flex">
+                      <div className="h-12 shrink-0 bg-white/45 flex items-center px-4 gap-3 border-b border-white/75 relative z-10">
                         <div className="flex gap-1.5 shrink-0">
                           <div className="w-2.5 h-2.5 rounded-full bg-rose-400/90" />
                           <div className="w-2.5 h-2.5 rounded-full bg-amber-400/90" />
                           <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/90" />
                         </div>
-                        <div className="bg-[#F4F6FB] rounded-full px-3.5 py-1 text-[11px] text-[#4E566E] flex-1 flex items-center border border-[#E6E9F5] max-w-[420px]">
+                        <div className="liquid-glass-chip rounded-full px-3.5 py-1 text-[11px] text-[#4E566E] flex-1 flex items-center max-w-[420px]">
                           <span className="select-none mr-0.5 text-[#9AA3BC]">https://</span>
                           <span className="line-clamp-1 break-all font-semibold">
                             {settings.customDomain || window.location.host}{activeTab === 'exhibitor_portal' ? `${settings.portalPath}/${previewEventId}` : `${settings.guestPortalPath}/${previewEventId}`}
@@ -1034,7 +1034,7 @@ export default function Settings() {
                     ].map((roleCard) => (
                       <div key={roleCard.title} className="nixtio-card rounded-[24px] p-4 flex flex-col gap-2">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-xl bg-[#F1F3F7] border border-[#E5E8F0] text-[#4B5568] flex items-center justify-center">
+                          <div className="w-8 h-8 rounded-xl liquid-icon-tile text-[#4B5568] flex items-center justify-center">
                             <roleCard.icon className="w-4 h-4" />
                           </div>
                           <span className="font-bold text-[#1A1F2C] text-sm">{roleCard.title}</span>
@@ -1045,19 +1045,19 @@ export default function Settings() {
                   </div>
 
                   <div className="nixtio-card rounded-[26px] overflow-hidden">
-                    <div className="bg-[#F7F8FB] px-6 py-3.5 border-b border-[#EFF1F6] hidden lg:grid lg:grid-cols-12 gap-4 items-center text-xs font-semibold text-[#64748B]">
+                    <div className="bg-white/35 px-6 py-3.5 border-b border-white/75 hidden lg:grid lg:grid-cols-12 gap-4 items-center text-xs font-semibold text-[#64748B]">
                       <div className="lg:col-span-4">成员信息</div>
                       <div className="lg:col-span-3">联系方式</div>
                       <div className="lg:col-span-2 text-center">状态</div>
                       <div className="lg:col-span-2 text-center">权限角色</div>
                       <div className="lg:col-span-1 text-right">操作</div>
                     </div>
-                    <div className="divide-y divide-[#EFF1F6]">
+                    <div className="divide-y divide-white/70">
                       {users.map(user => (
-                        <div key={user.id} className="p-4 lg:px-6 lg:py-4 flex flex-col gap-3 lg:grid lg:grid-cols-12 lg:gap-4 lg:items-center hover:bg-[#F7F8FB] transition-colors">
+                        <div key={user.id} className="p-4 lg:px-6 lg:py-4 flex flex-col gap-3 lg:grid lg:grid-cols-12 lg:gap-4 lg:items-center hover:bg-white/45 transition-colors">
                           <div className="lg:col-span-4 flex items-center justify-between lg:justify-start gap-3">
                             <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 rounded-full bg-[#EFF1F6] border border-[#E2E6EE] flex items-center justify-center text-[#3F485C] font-bold text-sm overflow-hidden shrink-0">
+                              <div className="w-10 h-10 rounded-full liquid-icon-tile flex items-center justify-center text-[#3F485C] font-bold text-sm overflow-hidden shrink-0">
                                 {user.avatar ? (
                                   <img src={user.avatar} alt="" className="w-full h-full object-cover" />
                                 ) : (
@@ -1070,7 +1070,7 @@ export default function Settings() {
                               </div>
                             </div>
                             <div className="flex items-center gap-1.5 lg:hidden">
-                              <span className={`w-2 h-2 rounded-full ${user.status === 'active' ? 'bg-[#2C3242]' : 'bg-slate-300'}`} />
+                              <span className={`w-2 h-2 rounded-full ${user.status === 'active' ? 'bg-emerald-500' : 'bg-slate-300'}`} />
                               <span className="text-xs font-semibold text-[#4E566E]">{user.status === 'active' ? '活跃' : '停用'}</span>
                             </div>
                           </div>
@@ -1081,29 +1081,29 @@ export default function Settings() {
                           </div>
 
                           <div className="lg:col-span-2 hidden lg:flex items-center justify-center gap-2">
-                            <span className={`w-2 h-2 rounded-full ${user.status === 'active' ? 'bg-[#2C3242]' : 'bg-slate-300'}`} />
+                            <span className={`w-2 h-2 rounded-full ${user.status === 'active' ? 'bg-emerald-500' : 'bg-slate-300'}`} />
                             <span className="text-xs font-semibold text-[#4E566E]">{user.status === 'active' ? '活跃' : '停用'}</span>
                           </div>
 
                           <div className="lg:col-span-2 flex justify-between items-center lg:justify-center">
-                            <span className="text-[11px] font-semibold px-3 py-1 rounded-full border bg-[#F1F3F7] text-[#3F485C] border-[#E2E6EE]">
+                            <span className="text-[11px] font-semibold px-3 py-1 rounded-full liquid-glass-chip text-[#3F485C]">
                               {user.roleLabel}
                             </span>
 
                             <div className="flex lg:hidden items-center gap-2">
-                              <button type="button" aria-label={`编辑${user.name}`} onClick={() => openUserModal(user)} className="px-3 py-1.5 rounded-full border border-[#DCE0E9] bg-white text-xs font-semibold text-[#2C3242] cursor-pointer"><span>编辑</span></button>
+                              <button type="button" aria-label={`编辑${user.name}`} onClick={() => openUserModal(user)} className="px-3 py-1.5 rounded-full liquid-glass-chip text-xs font-semibold text-[#2C3242] cursor-pointer"><span>编辑</span></button>
                               {user.role !== 'super_admin' && (
-                                <button type="button" aria-label={`删除${user.name}`} onClick={() => deleteUser(user)} className="px-3 py-1.5 rounded-full border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-600 cursor-pointer"><span>删除</span></button>
+                                <button type="button" aria-label={`删除${user.name}`} onClick={() => deleteUser(user)} className="px-3 py-1.5 rounded-full border border-rose-200/90 bg-rose-50/75 text-xs font-semibold text-rose-600 cursor-pointer"><span>删除</span></button>
                               )}
                             </div>
                           </div>
 
                           <div className="lg:col-span-1 hidden lg:flex items-center justify-end gap-1">
-                            <button type="button" aria-label={`编辑${user.name}`} title={`编辑${user.name}`} onClick={() => openUserModal(user)} className="w-8.5 h-8.5 rounded-full flex items-center justify-center text-[#64748B] hover:bg-[#EFF1F6] hover:text-[#1A1F2C] transition-colors cursor-pointer">
+                            <button type="button" aria-label={`编辑${user.name}`} title={`编辑${user.name}`} onClick={() => openUserModal(user)} className="w-8.5 h-8.5 rounded-full flex items-center justify-center text-[#64748B] hover:bg-white/65 hover:text-[#1A1F2C] transition-colors cursor-pointer">
                               <Edit2 className="w-3.5 h-3.5" />
                             </button>
                             {user.role !== 'super_admin' ? (
-                              <button type="button" aria-label={`删除${user.name}`} title={`删除${user.name}`} onClick={() => deleteUser(user)} className="w-8.5 h-8.5 rounded-full flex items-center justify-center text-[#64748B] hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer">
+                              <button type="button" aria-label={`删除${user.name}`} title={`删除${user.name}`} onClick={() => deleteUser(user)} className="w-8.5 h-8.5 rounded-full flex items-center justify-center text-[#64748B] hover:bg-rose-50/80 hover:text-rose-600 transition-colors cursor-pointer">
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
                             ) : (
@@ -1153,9 +1153,9 @@ export default function Settings() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             className="relative liquid-glass-popover rounded-[28px] w-full max-w-lg overflow-hidden flex flex-col"
           >
-            <div className="px-6 py-4 border-b border-[#E6E9F5] flex items-center justify-between">
+            <div className="px-6 py-4 border-b border-white/75 flex items-center justify-between">
               <h3 className="font-bold text-[#11131D] text-base">{editingUser ? '编辑成员' : '新增组织成员'}</h3>
-              <button type="button" onClick={closeUserModal} className="w-8 h-8 rounded-full bg-[#F2F4FB] text-[#59607A] flex items-center justify-center cursor-pointer">✕</button>
+              <button type="button" onClick={closeUserModal} className="w-8 h-8 rounded-full liquid-glass-chip text-[#59607A] flex items-center justify-center cursor-pointer">✕</button>
             </div>
 
             <div className="p-6 space-y-4 overflow-y-auto max-h-[65vh]">
@@ -1166,14 +1166,14 @@ export default function Settings() {
               <div>
                 <label className="block text-xs font-semibold text-[#4E566E] mb-1.5">头像照片 (可选)</label>
                 <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-full bg-[#F4F6FB] border border-[#DCE2F0] flex items-center justify-center overflow-hidden shrink-0">
+                  <div className="w-12 h-12 rounded-full liquid-icon-tile flex items-center justify-center overflow-hidden shrink-0">
                     {userAvatarDraft ? (
                       <img src={userAvatarDraft} alt="avatar" className="w-full h-full object-cover" />
                     ) : (
                       <Users className="w-5 h-5 text-[#9AA3BC]" />
                     )}
                   </div>
-                  <label className="cursor-pointer px-4 py-2 bg-white border border-[#DCE2F0] text-[#11131D] text-xs font-semibold rounded-full hover:bg-[#F5F8FF] transition-colors">
+                  <label className="cursor-pointer px-4 py-2 liquid-glass-chip text-[#11131D] text-xs font-semibold rounded-full">
                     上传头像
                     <input
                       type="file"
@@ -1250,12 +1250,12 @@ export default function Settings() {
                     { val: 'users', label: '成员管理', desc: '管理系统账号与角色' },
                     { val: 'api_monitor', label: '运行监控', desc: '日志与 API 状态监控' },
                   ].map(p => (
-                    <label key={p.val} className="flex items-center gap-2.5 bg-[#F7F9FE] p-3 rounded-2xl border border-[#E8EDF7] cursor-pointer hover:bg-white transition-colors">
+                    <label key={p.val} className="flex items-center gap-2.5 liquid-subcard p-3 cursor-pointer">
                       <input
                         type="checkbox"
                         id={`perm_${p.val}`}
                         defaultChecked={defaultPermissionsForUser(editingUser).includes(p.val)}
-                        className="accent-[#2563EB] w-4 h-4 rounded cursor-pointer"
+                        className="accent-[#1B1F31] w-4 h-4 rounded cursor-pointer"
                         value={p.val}
                         onChange={() => {
                           const roleSelect = document.getElementById('user_role') as HTMLSelectElement;
@@ -1272,8 +1272,8 @@ export default function Settings() {
               </div>
             </div>
 
-            <div className="px-6 py-4 border-t border-[#E6E9F5] flex justify-end gap-2.5">
-              <button type="button" onClick={closeUserModal} className="px-5 py-2 rounded-full bg-[#F2F4FB] text-[#4E566E] text-xs font-semibold cursor-pointer">取消</button>
+            <div className="px-6 py-4 border-t border-white/75 flex justify-end gap-2.5">
+              <button type="button" onClick={closeUserModal} className="px-5 py-2 rounded-full liquid-glass-chip text-[#4E566E] text-xs font-semibold cursor-pointer">取消</button>
               <button
                 type="button"
                 onClick={async () => {
@@ -1312,7 +1312,7 @@ export default function Settings() {
                   closeUserModal();
                   toast.success('成员已保存');
                 }}
-                className="px-6 py-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-[0_8px_18px_-8px_rgba(37,99,235,0.55)] cursor-pointer"
+                className="px-6 py-2 rounded-full nixtio-pill-dark text-white text-xs font-semibold cursor-pointer"
               >
                 确认保存
               </button>

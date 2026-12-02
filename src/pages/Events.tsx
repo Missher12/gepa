@@ -362,7 +362,7 @@ export default function Events() {
                   'px-4 py-1.5 rounded-full text-[13px] transition-all cursor-pointer border',
                   active
                     ? 'nixtio-pill-dark border-transparent text-white font-semibold'
-                    : 'bg-transparent border-transparent text-[#59607A] hover:text-[#11131D] hover:bg-[#F1F3F7] font-medium',
+                    : 'bg-transparent border-transparent text-[#59607A] hover:text-[#11131D] hover:bg-white/55 font-medium',
                 )}
               >
                 {tab.label}
@@ -380,7 +380,7 @@ export default function Events() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="搜索活动名称、地点或编码..."
-              className="w-full h-9.5 pl-9.5 pr-4 rounded-full bg-white/90 border border-[#E2E6EE] text-[13px] text-[#11131D] placeholder:text-[#9AA3BC] outline-none focus:border-[#2C3242]/45 focus:ring-3 focus:ring-[#2C3242]/8 transition-all"
+              className="w-full h-9.5 pl-9.5 pr-4 rounded-full liquid-glass-field text-[13px] text-[#11131D] placeholder:text-[#9AA3BC] outline-none"
             />
           </div>
 
@@ -398,10 +398,10 @@ export default function Events() {
       </section>
 
       {/* Stacked Event Directory Card List */}
-      <section className="nixtio-card rounded-[26px] divide-y divide-[#EEF1F8] overflow-visible">
+      <section className="nixtio-card rounded-[26px] divide-y divide-white/75 overflow-visible">
         {filteredEvents.length === 0 ? (
           <div className="py-16 px-6 flex flex-col items-center justify-center text-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-[#F1F3F7] border border-[#E2E6EE] text-[#4B5568] flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full liquid-icon-tile text-[#4B5568] flex items-center justify-center">
               <Calendar className="w-5 h-5" />
             </div>
             <p className="text-sm font-semibold text-[#11131D]">暂无符合条件的活动</p>
@@ -415,7 +415,7 @@ export default function Events() {
                 key={event.id}
                 className={cn(
                   'px-5 sm:px-6 py-5 flex flex-col md:flex-row items-start md:items-center gap-5 transition-colors first:rounded-t-[26px] last:rounded-b-[26px]',
-                  isCurrent ? 'bg-[#F5F7FA]/80' : 'hover:bg-[#F7F8FB]/75',
+                  isCurrent ? 'bg-white/48' : 'hover:bg-white/35',
                 )}
               >
                 <VenueThumbnail venueIndex={meta.venueIndex} code={meta.code} />
@@ -442,12 +442,12 @@ export default function Events() {
                       <span>{meta.statusLabel}</span>
                     </span>
 
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#F1F3F7] border border-[#E5E8F0] text-[11.5px] text-[#4E566E] font-medium">
+                    <span className="px-2.5 py-0.5 rounded-full liquid-glass-chip text-[11.5px] text-[#4E566E] font-medium">
                       {meta.linkModeLabel}
                     </span>
 
                     {event.identityVerificationEnabled && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F1F3F7] border border-[#E5E8F0] text-[#3F485C] text-[11px] font-semibold">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full liquid-glass-chip text-[#3F485C] text-[11px] font-semibold">
                         <ShieldCheck className="w-3 h-3" />
                         实名核验
                       </span>
@@ -487,7 +487,7 @@ export default function Events() {
                       type="button"
                       whileTap={{ scale: 0.95 }}
                       onClick={() => handleSwitchEvent(event)}
-                      className="px-5 py-2 rounded-full bg-white hover:bg-[#F1F3F7] border border-[#DCE2EE] text-[#11131D] text-[13px] font-semibold shadow-[0_4px_12px_-8px_rgba(17,19,29,0.2)] transition-all cursor-pointer"
+                      className="px-5 py-2 rounded-full liquid-glass-chip text-[#11131D] text-[13px] font-semibold cursor-pointer"
                     >
                       切换
                     </motion.button>
@@ -498,7 +498,7 @@ export default function Events() {
                       type="button"
                       aria-label={`更多操作：${event.title}`}
                       onClick={() => setOpenMenuId(openMenuId === event.id ? null : event.id)}
-                      className="w-9 h-9 rounded-full flex items-center justify-center text-[#64748B] hover:text-[#11131D] hover:bg-[#EEF1F6] transition-colors cursor-pointer"
+                      className="w-9 h-9 rounded-full flex items-center justify-center text-[#64748B] hover:text-[#11131D] hover:bg-white/65 transition-colors cursor-pointer"
                     >
                       <MoreHorizontal className="w-4.5 h-4.5" />
                     </button>
@@ -521,7 +521,7 @@ export default function Events() {
                                 setOpenMenuId(null);
                                 navigate('/registrations');
                               }}
-                              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#11131D] hover:bg-[#F1F3F7] transition-colors cursor-pointer text-left"
+                              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#11131D] hover:bg-white/65 transition-colors cursor-pointer text-left"
                             >
                               <IdCard className="w-3.5 h-3.5 text-[#4B5568] shrink-0" />
                               <span>管理展商登记</span>
@@ -529,7 +529,7 @@ export default function Events() {
                             <button
                               type="button"
                               onClick={() => openEditModal(event)}
-                              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#373D54] hover:bg-[#F1F3F7] transition-colors cursor-pointer text-left"
+                              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#373D54] hover:bg-white/65 transition-colors cursor-pointer text-left"
                             >
                               <Edit2 className="w-3.5 h-3.5 text-[#525E75] shrink-0" />
                               <span>编辑活动信息</span>
@@ -537,16 +537,16 @@ export default function Events() {
                             <button
                               type="button"
                               onClick={() => togglePauseEvent(event.id, event.title)}
-                              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#373D54] hover:bg-[#F1F3F7] transition-colors cursor-pointer text-left"
+                              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#373D54] hover:bg-white/65 transition-colors cursor-pointer text-left"
                             >
                               <PauseCircle className="w-3.5 h-3.5 text-[#64748B] shrink-0" />
                               <span>{meta.status === 'paused' ? '恢复进行' : '暂停活动'}</span>
                             </button>
-                            <div className="h-px bg-[#EEF1F6] my-1" />
+                            <div className="h-px bg-white/75 my-1" />
                             <button
                               type="button"
                               onClick={() => handleDeleteEvent(event)}
-                              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer text-left"
+                              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50/80 transition-colors cursor-pointer text-left"
                             >
                               <Trash2 className="w-3.5 h-3.5 shrink-0" />
                               <span>删除活动</span>
@@ -581,14 +581,14 @@ export default function Events() {
               transition={IOS_SPRING}
               className="relative z-10 w-full max-w-xl max-h-[90dvh] liquid-glass-popover rounded-[28px] overflow-hidden flex flex-col"
             >
-              <div className="px-6 py-4 border-b border-[#E6E9F2] flex items-center justify-between shrink-0">
+              <div className="px-6 py-4 border-b border-white/75 flex items-center justify-between shrink-0">
                 <h3 className="text-base font-bold text-[#11131D]">
                   {editingEventId ? '编辑活动信息' : '新建活动'}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowEventModal(false)}
-                  className="w-8 h-8 rounded-full bg-[#F1F3F7] hover:bg-[#E5E8F0] text-[#59607A] flex items-center justify-center cursor-pointer"
+                  className="w-8 h-8 rounded-full liquid-glass-chip text-[#59607A] flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -603,7 +603,7 @@ export default function Events() {
                     value={formTitle}
                     onChange={(e) => setFormTitle(e.target.value)}
                     placeholder="例如：2027 萤火虫广州站"
-                    className="h-10 px-4 rounded-xl bg-white border border-[#DCE2EE] text-sm text-[#11131D] outline-none focus:border-[#2C3242]/50"
+                    className="h-10 px-4 rounded-xl liquid-glass-field text-sm text-[#11131D] outline-none"
                   />
                 </div>
 
@@ -615,7 +615,7 @@ export default function Events() {
                       required
                       value={formDate}
                       onChange={(e) => setFormDate(e.target.value)}
-                      className="h-10 px-3.5 rounded-xl bg-white border border-[#DCE2EE] text-sm text-[#11131D] date-number outline-none focus:border-[#2C3242]/50"
+                      className="h-10 px-3.5 rounded-xl liquid-glass-field text-sm text-[#11131D] date-number outline-none"
                     />
                   </div>
                   <div className="flex-1 flex flex-col gap-1.5">
@@ -625,7 +625,7 @@ export default function Events() {
                       required
                       value={formDateEnd}
                       onChange={(e) => setFormDateEnd(e.target.value)}
-                      className="h-10 px-3.5 rounded-xl bg-white border border-[#DCE2EE] text-sm text-[#11131D] date-number outline-none focus:border-[#2C3242]/50"
+                      className="h-10 px-3.5 rounded-xl liquid-glass-field text-sm text-[#11131D] date-number outline-none"
                     />
                   </div>
                 </div>
@@ -637,14 +637,14 @@ export default function Events() {
                     value={formLocation}
                     onChange={(e) => setFormLocation(e.target.value)}
                     placeholder="例如：广州保利世贸博览馆 1-6 号馆"
-                    className="h-10 px-4 rounded-xl bg-white border border-[#DCE2EE] text-sm text-[#11131D] outline-none focus:border-[#2C3242]/50"
+                    className="h-10 px-4 rounded-xl liquid-glass-field text-sm text-[#11131D] outline-none"
                   />
                 </div>
 
                 {/* Default Link Mode */}
                 <div className="flex flex-col gap-2">
                   <label className="text-xs font-semibold text-[#4E566E]">默认登记链接模式（单个展商可独立覆盖）</label>
-                  <div className="flex items-center gap-2 p-1 rounded-full bg-[#F1F3F7] border border-[#E5E8F0]">
+                  <div className="flex items-center gap-1.5 p-1 rounded-full liquid-glass-track">
                     {[
                       { id: 'independent' as const, label: '独立登记链接（一摊一链）' },
                       { id: 'unified' as const, label: '活动统一链接（按密码匹配）' },
@@ -656,7 +656,7 @@ export default function Events() {
                         className={cn(
                           'flex-1 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer',
                           formLinkMode === opt.id
-                            ? 'bg-white text-[#11131D] shadow-xs'
+                            ? 'nixtio-pill-dark text-white'
                             : 'text-[#64748B] hover:text-[#11131D]',
                         )}
                       >
@@ -667,7 +667,7 @@ export default function Events() {
                 </div>
 
                 {/* 4 Stage Timestamps */}
-                <div className="rounded-2xl bg-[#F5F7FA] border border-[#E6E9F2] p-4 flex flex-col gap-3">
+                <div className="liquid-subcard p-4 flex flex-col gap-3">
                   <span className="text-xs font-bold text-[#1A1F2C]">展商登记阶段时间配置（同一链接自动切换阶段）</span>
                   <div className="flex flex-col sm:flex-row gap-3">
                     <div className="flex-1 flex flex-col gap-1">
@@ -676,7 +676,7 @@ export default function Events() {
                         type="datetime-local"
                         value={formRegOpenAt}
                         onChange={(e) => setFormRegOpenAt(e.target.value)}
-                        className="h-9.5 px-3 rounded-xl bg-white border border-[#DCE2EE] text-xs text-[#11131D] date-number outline-none focus:border-[#2C3242]/50"
+                        className="h-9.5 px-3 rounded-xl liquid-glass-field text-xs text-[#11131D] date-number outline-none"
                       />
                     </div>
                     <div className="flex-1 flex flex-col gap-1">
@@ -685,7 +685,7 @@ export default function Events() {
                         type="datetime-local"
                         value={formRegDeadline}
                         onChange={(e) => setFormRegDeadline(e.target.value)}
-                        className="h-9.5 px-3 rounded-xl bg-white border border-[#DCE2EE] text-xs text-[#11131D] date-number outline-none focus:border-[#2C3242]/50"
+                        className="h-9.5 px-3 rounded-xl liquid-glass-field text-xs text-[#11131D] date-number outline-none"
                       />
                     </div>
                   </div>
@@ -696,7 +696,7 @@ export default function Events() {
                         type="datetime-local"
                         value={formAvatarOpenAt}
                         onChange={(e) => setFormAvatarOpenAt(e.target.value)}
-                        className="h-9.5 px-3 rounded-xl bg-white border border-[#DCE2EE] text-xs text-[#11131D] date-number outline-none focus:border-[#2C3242]/50"
+                        className="h-9.5 px-3 rounded-xl liquid-glass-field text-xs text-[#11131D] date-number outline-none"
                       />
                     </div>
                     <div className="flex-1 flex flex-col gap-1">
@@ -705,13 +705,13 @@ export default function Events() {
                         type="datetime-local"
                         value={formBadgeOpenAt}
                         onChange={(e) => setFormBadgeOpenAt(e.target.value)}
-                        className="h-9.5 px-3 rounded-xl bg-white border border-[#DCE2EE] text-xs text-[#11131D] date-number outline-none focus:border-[#2C3242]/50"
+                        className="h-9.5 px-3 rounded-xl liquid-glass-field text-xs text-[#11131D] date-number outline-none"
                       />
                     </div>
                   </div>
                 </div>
 
-                <label className="flex items-center justify-between px-4 py-3 rounded-[18px] bg-[#F5F7FA] border border-[#E6E9F2] cursor-pointer">
+                <label className="flex items-center justify-between px-4 py-3 liquid-subcard cursor-pointer">
                   <div className="flex flex-col">
                     <span className="text-xs font-semibold text-[#11131D]">开启实名核验（人脸实名）</span>
                     <span className="text-[11px] text-[#737B94]">开启后，展商登记与 VIP 赠票需完成实名核验</span>
@@ -728,13 +728,13 @@ export default function Events() {
                   <button
                     type="button"
                     onClick={() => setShowEventModal(false)}
-                    className="px-5 py-2 rounded-full bg-[#F1F3F7] hover:bg-[#E5E8F0] text-[#4E566E] text-xs font-semibold transition-colors cursor-pointer"
+                    className="px-5 py-2 rounded-full liquid-glass-chip text-[#4E566E] text-xs font-semibold cursor-pointer"
                   >
                     取消
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2 rounded-full nixtio-pill-dark text-white text-xs font-semibold transition-colors cursor-pointer"
+                    className="px-6 py-2 rounded-full nixtio-pill-dark text-white text-xs font-semibold cursor-pointer"
                   >
                     {editingEventId ? '保存修改' : '创建活动'}
                   </button>

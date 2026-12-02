@@ -43,17 +43,17 @@ function ConfigurationItem({
   description: string;
 }) {
   return (
-    <div className="rounded-[22px] border border-[#E5E8F0] bg-[#F7F8FB] p-4 transition-colors">
+    <div className="liquid-subcard p-4">
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white border border-[#E5E8F0] text-[#4B5568]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl liquid-icon-tile text-[#4B5568]">
           {icon}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm font-bold text-[#1A1F2C]">{title}</p>
             <span className={cn(
-              'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold border',
-              configured ? 'bg-[#1F2430] text-white border-[#1F2430]' : 'bg-white text-[#5A6275] border-[#DCE0E9]',
+              'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold',
+              configured ? 'nixtio-pill-dark text-white' : 'liquid-glass-chip text-[#5A6275]',
             )}>
               {configured ? <CheckCircle2 className="h-3 w-3" /> : <AlertTriangle className="h-3 w-3" />}
               {configured ? '已配置' : '待配置'}
@@ -215,12 +215,12 @@ export default function IdentityVerificationSettings() {
         description="服务配置与活动开关集中管理；关闭后只执行本地证件格式校验。"
         actions={(
           <div className={cn(
-            'inline-flex min-h-9 shrink-0 items-center gap-2 rounded-full border px-3.5 text-xs font-semibold',
+            'inline-flex min-h-9 shrink-0 items-center gap-2 rounded-full px-3.5 text-xs font-semibold',
             configurationLoading
-              ? 'border-[#E2E6EE] bg-[#F4F6FA] text-[#5A6275]'
+              ? 'liquid-glass-chip text-[#5A6275]'
               : providerReady
-                ? 'border-[#1F2430] bg-[#1F2430] text-white'
-                : 'border-[#DCE0E9] bg-[#F4F6FA] text-[#5A6275]',
+                ? 'nixtio-pill-dark text-white'
+                : 'liquid-glass-chip text-[#5A6275]',
           )}>
             {configurationLoading
               ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -269,7 +269,7 @@ export default function IdentityVerificationSettings() {
                 />
               </div>
 
-              <div className="rounded-[22px] border border-[#E5E8F0] bg-[#F7F8FB] p-4 sm:p-5">
+              <div className="liquid-subcard p-4 sm:p-5">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <h3 className="text-sm font-bold text-[#1A1F2C]">填写腾讯云 API 密钥</h3>
@@ -298,7 +298,7 @@ export default function IdentityVerificationSettings() {
                         onChange={event => setSecretId(event.target.value)}
                         placeholder={configuration?.credentialsConfigured ? '填写新的 SecretId 以轮换' : '例如 AKIDxxxxxxxx'}
                         maxLength={256}
-                        className="min-h-11 w-full rounded-2xl border border-[#E2E6EE] bg-white px-4 text-sm font-medium text-[#1A1F2C] outline-none transition focus:border-[#4B5568]/50 focus:ring-4 focus:ring-[#4B5568]/10"
+                        className="min-h-11 w-full rounded-2xl liquid-glass-field px-4 text-sm font-medium text-[#1A1F2C] outline-none"
                       />
                     </label>
                     <label className="block min-w-0">
@@ -312,7 +312,7 @@ export default function IdentityVerificationSettings() {
                         onChange={event => setSecretKey(event.target.value)}
                         placeholder={configuration?.credentialsConfigured ? '填写新的 SecretKey 以轮换' : '输入腾讯云 SecretKey'}
                         maxLength={512}
-                        className="min-h-11 w-full rounded-2xl border border-[#E2E6EE] bg-white px-4 text-sm font-medium text-[#1A1F2C] outline-none transition focus:border-[#4B5568]/50 focus:ring-4 focus:ring-[#4B5568]/10"
+                        className="min-h-11 w-full rounded-2xl liquid-glass-field px-4 text-sm font-medium text-[#1A1F2C] outline-none"
                       />
                     </label>
                   </div>
@@ -330,7 +330,7 @@ export default function IdentityVerificationSettings() {
                 </form>
               </div>
 
-              <div className="rounded-[22px] border border-[#E5E8F0] bg-white/80 px-4 py-3.5">
+              <div className="liquid-subcard px-4 py-3.5">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="text-xs font-bold text-[#1A1F2C]">密钥维护</p>
@@ -359,10 +359,10 @@ export default function IdentityVerificationSettings() {
                   </div>
                 </div>
                 {confirmClear && (
-                  <div className="mt-3 flex flex-col gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="mt-3 flex flex-col gap-3 rounded-2xl border border-rose-300/60 bg-rose-500/10 p-3.5 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-xs font-medium leading-relaxed text-rose-700">确认清除设置中心托管的腾讯密钥和回执密钥？服务器环境变量如存在仍会作为后备。</p>
                     <div className="flex shrink-0 gap-2">
-                      <button type="button" onClick={() => setConfirmClear(false)} className="min-h-9 rounded-full border border-rose-200 bg-white px-3.5 text-xs font-semibold text-rose-600 cursor-pointer">取消</button>
+                      <button type="button" onClick={() => setConfirmClear(false)} className="min-h-9 rounded-full liquid-glass-chip px-3.5 text-xs font-semibold text-rose-600 cursor-pointer">取消</button>
                       <button type="button" disabled={clearingConfiguration} onClick={() => void handleClearConfiguration()} className="inline-flex min-h-9 items-center gap-2 rounded-full bg-rose-600 px-3.5 text-xs font-semibold text-white disabled:opacity-60 cursor-pointer">
                         {clearingConfiguration && <Loader2 className="h-3.5 w-3.5 animate-spin" />}确认清除
                       </button>
@@ -372,7 +372,7 @@ export default function IdentityVerificationSettings() {
               </div>
 
               {!providerReady && (
-                <div className="rounded-[20px] border border-[#E5E8F0] bg-[#F5F6FA] px-4 py-3 text-xs leading-relaxed text-[#5A6275]">
+                <div className="liquid-subcard px-4 py-3 text-xs leading-relaxed text-[#5A6275]">
                   当前所有登记、赠票流程继续使用本地格式校验，不会调用腾讯云或产生核验费用。保存完整密钥后会立即显示“服务已就绪”，无需重启。
                 </div>
               )}
@@ -382,7 +382,7 @@ export default function IdentityVerificationSettings() {
       </section>
 
       <section className="nixtio-card rounded-[26px] p-5 sm:p-6">
-        <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between pb-3.5 border-b border-[#EFF1F6]">
+        <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between pb-3.5 border-b border-white/70">
           <div>
             <h3 className="text-[15px] font-bold text-[#1A1F2C]">活动核验开关</h3>
             <p className="mt-1 text-xs text-[#7A8296]">开启后，该活动中所有身份证姓名填写点都会接入异步远程核验。</p>
@@ -391,7 +391,7 @@ export default function IdentityVerificationSettings() {
         </div>
 
         {events.length === 0 ? (
-          <div className="rounded-[22px] border border-dashed border-[#DCE0E9] bg-[#F7F8FB] p-10 text-center">
+          <div className="liquid-subcard p-10 text-center">
             <CalendarDays className="mx-auto h-8 w-8 text-[#98A0B3]" />
             <p className="mt-3 text-sm font-bold text-[#3F485C]">暂无活动</p>
             <p className="mt-1 text-xs text-[#8A92A6]">创建活动后即可在这里配置身份核验。</p>
@@ -403,9 +403,9 @@ export default function IdentityVerificationSettings() {
               const saving = savingEventId === event.id;
               const enablingUnavailable = !enabled && !providerReady;
               return (
-                <div key={event.id} className="rounded-[22px] border border-[#E5E8F0] bg-[#F8F9FC] p-4 transition-colors sm:p-5">
+                <div key={event.id} className="liquid-subcard p-4 sm:p-5">
                   <div className="flex items-center gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white border border-[#E5E8F0] text-[#4B5568]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl liquid-icon-tile text-[#4B5568]">
                       <CalendarDays className="h-4.5 w-4.5" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -424,7 +424,7 @@ export default function IdentityVerificationSettings() {
                         'relative h-7 w-12 shrink-0 rounded-full border transition-all focus:outline-none disabled:cursor-not-allowed cursor-pointer',
                         enabled
                           ? 'border-[#2C3242] bg-[#2C3242]'
-                          : 'border-[#D5DAE5] bg-[#DCE0E9]',
+                          : 'border-white/80 bg-[#CBD5E1]/65',
                         enablingUnavailable && 'opacity-55',
                       )}
                     >
@@ -436,10 +436,10 @@ export default function IdentityVerificationSettings() {
                       </span>
                     </button>
                   </div>
-                  <div className="mt-3.5 flex items-center justify-between border-t border-[#E9ECF3] pt-3">
+                  <div className="mt-3.5 flex items-center justify-between border-t border-white/65 pt-3">
                     <span className={cn(
                       'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold',
-                      enabled ? 'bg-[#1F2430] text-white' : 'bg-white border border-[#E2E6EE] text-[#5A6275]',
+                      enabled ? 'nixtio-pill-dark text-white' : 'liquid-glass-chip text-[#5A6275]',
                     )}>
                       <span className={cn('h-1.5 w-1.5 rounded-full', enabled ? 'bg-white' : 'bg-[#94A3B8]')} />
                       {enabled ? '远程核验已开启' : '仅本地格式校验'}

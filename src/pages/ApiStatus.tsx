@@ -14,16 +14,16 @@ function EndpointCard({ endpoint }: { endpoint: EndpointStatusCard; key?: string
   const errorRate = Number(endpoint.errorRate);
   const state = errorRate > 0 ? '异常' : endpoint.avgLatency >= 300 ? '较慢' : '正常';
   const tone = errorRate > 0
-    ? 'text-rose-700 bg-rose-50 border-rose-200'
+    ? 'text-rose-700 bg-rose-500/10 border border-rose-300/60'
     : endpoint.avgLatency >= 300
-      ? 'text-[#5A6275] bg-[#F1F3F7] border-[#DCE0E9]'
-      : 'text-[#2C3242] bg-[#F1F3F7] border-[#E2E6EE]';
+      ? 'text-[#5A6275] liquid-glass-chip'
+      : 'text-[#2C3242] liquid-glass-chip';
 
   return (
     <div className="nixtio-card min-h-[148px] rounded-[24px] p-5 flex flex-col justify-between">
       <div className="flex items-start justify-between gap-3">
         <p className="min-w-0 break-all text-xs font-semibold leading-5 text-[#2C3242] stat-number">{endpoint.name}</p>
-        <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${tone}`}>{state}</span>
+        <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${tone}`}>{state}</span>
       </div>
       <div className="mt-6 flex items-end justify-between gap-4 stat-number">
         <div>

@@ -75,14 +75,14 @@ function formatTime(value?: string) {
 }
 
 function statusTone(status: TonggaoDeliveryRow['status']) {
-  if (status === 'succeeded') return 'bg-[#1F2430] text-white';
-  if (status === 'failed') return 'bg-rose-50 text-rose-700 border border-rose-200';
-  return 'bg-[#F1F3F7] text-[#4B5568] border border-[#E2E6EE]';
+  if (status === 'succeeded') return 'nixtio-pill-dark text-white';
+  if (status === 'failed') return 'bg-rose-500/10 text-rose-700 border border-rose-300/60';
+  return 'liquid-glass-chip text-[#4B5568]';
 }
 
 function Counter({ label, value, tone }: { label: string; value: number; tone: string }) {
   return (
-    <div className="rounded-2xl border border-[#E5E8F0] bg-[#F7F8FB] px-3 py-2.5">
+    <div className="liquid-subcard px-3 py-2.5">
       <p className="text-[11px] font-medium text-[#7A8296]">{label}</p>
       <p className={cn('mt-1 text-lg font-bold stat-number', tone)}>{value}</p>
     </div>
@@ -301,10 +301,10 @@ export default function TonggaoAccessSettings() {
         description="先收集并核验，再按活动开启自动推送；保留手动补推与完整结果日志。"
         actions={(
           <span className={cn(
-            'inline-flex min-h-9 shrink-0 items-center gap-2 rounded-full border px-3.5 text-xs font-semibold',
+            'inline-flex min-h-9 shrink-0 items-center gap-2 rounded-full px-3.5 text-xs font-semibold',
             configuration?.configured
-              ? 'border-[#1F2430] bg-[#1F2430] text-white'
-              : 'border-[#DCE0E9] bg-[#F4F6FA] text-[#5A6275]',
+              ? 'nixtio-pill-dark text-white'
+              : 'liquid-glass-chip text-[#5A6275]',
           )}>
             {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : configuration?.configured ? <CheckCircle2 className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />}
             {loading ? '正在检查' : configuration?.configured ? '凭证已配置' : '凭证待配置'}
@@ -315,15 +315,15 @@ export default function TonggaoAccessSettings() {
       <section className="nixtio-card overflow-hidden rounded-[26px]">
         <div className="space-y-5 p-5 sm:p-6">
           {configurationError && (
-            <div className="flex flex-col gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 rounded-[18px] border border-rose-300/60 bg-rose-500/10 p-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs font-medium text-rose-700">{configurationError}</p>
-              <button type="button" onClick={() => void loadConfiguration()} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-rose-200 bg-white px-4 text-xs font-semibold text-rose-700 cursor-pointer">
+              <button type="button" onClick={() => void loadConfiguration()} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full liquid-glass-chip px-4 text-xs font-semibold text-rose-700 cursor-pointer">
                 <RefreshCw className="h-3.5 w-3.5" /> 重新检查
               </button>
             </div>
           )}
 
-          <div className="rounded-[22px] border border-[#E5E8F0] bg-[#F7F8FB] p-4 sm:p-5">
+          <div className="liquid-subcard p-4 sm:p-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <div className="flex items-center gap-2"><KeyRound className="h-4 w-4 text-[#4B5568]" /><h3 className="text-sm font-bold text-[#1A1F2C]">同高开放接口凭证</h3></div>
@@ -337,11 +337,11 @@ export default function TonggaoAccessSettings() {
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <label className="block min-w-0">
                   <span className="mb-1.5 block text-xs font-semibold text-[#4E566E]">AppId</span>
-                  <input type={showSecrets ? 'text' : 'password'} autoComplete="new-password" spellCheck={false} value={appId} onChange={event => setAppId(event.target.value)} maxLength={256} placeholder={configuration?.configured ? '填写新的 AppId 以轮换' : '输入同高 AppId'} className="min-h-11 w-full rounded-2xl border border-[#E2E6EE] bg-white px-4 text-sm font-medium text-[#1A1F2C] outline-none focus:border-[#4B5568]/50 focus:ring-4 focus:ring-[#4B5568]/10" />
+                  <input type={showSecrets ? 'text' : 'password'} autoComplete="new-password" spellCheck={false} value={appId} onChange={event => setAppId(event.target.value)} maxLength={256} placeholder={configuration?.configured ? '填写新的 AppId 以轮换' : '输入同高 AppId'} className="min-h-11 w-full rounded-2xl liquid-glass-field px-4 text-sm font-medium text-[#1A1F2C] outline-none" />
                 </label>
                 <label className="block min-w-0">
                   <span className="mb-1.5 block text-xs font-semibold text-[#4E566E]">AppSecret</span>
-                  <input type={showSecrets ? 'text' : 'password'} autoComplete="new-password" spellCheck={false} value={appSecret} onChange={event => setAppSecret(event.target.value)} maxLength={512} placeholder={configuration?.configured ? '填写新的 AppSecret 以轮换' : '输入同高 AppSecret'} className="min-h-11 w-full rounded-2xl border border-[#E2E6EE] bg-white px-4 text-sm font-medium text-[#1A1F2C] outline-none focus:border-[#4B5568]/50 focus:ring-4 focus:ring-[#4B5568]/10" />
+                  <input type={showSecrets ? 'text' : 'password'} autoComplete="new-password" spellCheck={false} value={appSecret} onChange={event => setAppSecret(event.target.value)} maxLength={512} placeholder={configuration?.configured ? '填写新的 AppSecret 以轮换' : '输入同高 AppSecret'} className="min-h-11 w-full rounded-2xl liquid-glass-field px-4 text-sm font-medium text-[#1A1F2C] outline-none" />
                 </label>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -358,24 +358,24 @@ export default function TonggaoAccessSettings() {
       </section>
 
       <section className="nixtio-card rounded-[26px] p-5 sm:p-6 space-y-4">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between pb-3.5 border-b border-[#EFF1F6]">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between pb-3.5 border-b border-white/70">
           <div><h3 className="text-[15px] font-bold text-[#1A1F2C]">活动推送控制</h3><p className="mt-1 text-xs text-[#7A8296]">每场活动手动填写同高 ProjectId 后再开启；赠票推送默认关闭。</p></div>
           <button type="button" onClick={() => void refreshOperational(true)} className={settingsSecondaryButtonClass}><RefreshCw className="h-3.5 w-3.5" />刷新状态</button>
         </div>
 
         {events.length === 0 ? (
-          <div className="rounded-[22px] border border-dashed border-[#DCE0E9] bg-[#F7F8FB] p-10 text-center"><CalendarDays className="mx-auto h-8 w-8 text-[#98A0B3]" /><p className="mt-3 text-sm font-bold text-[#3F485C]">暂无活动</p></div>
+          <div className="liquid-subcard p-10 text-center"><CalendarDays className="mx-auto h-8 w-8 text-[#98A0B3]" /><p className="mt-3 text-sm font-bold text-[#3F485C]">暂无活动</p></div>
         ) : (
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
             {events.map(event => {
               const draft = drafts[event.id] || draftFromEvent(event);
               const saving = savingEventId === event.id;
               return (
-                <article key={event.id} className="rounded-[22px] border border-[#E5E8F0] bg-white/80 p-4 sm:p-5">
+                <article key={event.id} className="liquid-subcard p-4 sm:p-5">
                   <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#F1F3F7] border border-[#E5E8F0] text-[#4B5568]"><CalendarDays className="h-4.5 w-4.5" /></div>
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl liquid-icon-tile text-[#4B5568]"><CalendarDays className="h-4.5 w-4.5" /></div>
                     <div className="min-w-0 flex-1"><h4 className="truncate text-sm font-bold text-[#1A1F2C]">{event.title || '未命名活动'}</h4><p className="mt-0.5 text-xs text-[#7A8296] date-number">{event.date || '日期待定'}{event.dateEnd ? ` → ${event.dateEnd}` : ''}</p></div>
-                    <span className={cn('rounded-full px-2.5 py-1 text-[11px] font-semibold', event.deliveryEnabled ? 'bg-[#1F2430] text-white' : 'bg-[#F1F3F7] text-[#5A6275]')}>{event.deliveryEnabled ? '自动推送中' : '当前关闭'}</span>
+                    <span className={cn('rounded-full px-2.5 py-1 text-[11px] font-semibold', event.deliveryEnabled ? 'nixtio-pill-dark text-white' : 'liquid-glass-chip text-[#5A6275]')}>{event.deliveryEnabled ? '自动推送中' : '当前关闭'}</span>
                   </div>
 
                   <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -386,12 +386,12 @@ export default function TonggaoAccessSettings() {
                   </div>
 
                   <div data-tonggao-delivery-options className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1">
-                    <label className="block min-w-0"><span className="mb-1.5 block text-xs font-semibold text-[#4E566E]">同高 ProjectId</span><input value={draft.projectId} onChange={e => changeDraft(event.id, { projectId: e.target.value })} maxLength={120} placeholder="开启前必须填写" className="min-h-11 w-full rounded-2xl border border-[#E2E6EE] bg-[#F7F8FB] px-3.5 text-sm font-medium text-[#1A1F2C] outline-none focus:bg-white focus:border-[#4B5568]/50" /></label>
-                    <label className="block min-w-0"><span className="mb-1.5 block text-xs font-semibold text-[#4E566E]">权限编码（逗号分隔，可选）</span><input value={draft.permissionCodes} onChange={e => changeDraft(event.id, { permissionCodes: e.target.value })} maxLength={1000} placeholder="例如 A, VIP" className="min-h-11 w-full rounded-2xl border border-[#E2E6EE] bg-[#F7F8FB] px-3.5 text-sm font-medium text-[#1A1F2C] outline-none focus:bg-white focus:border-[#4B5568]/50" /></label>
+                    <label className="block min-w-0"><span className="mb-1.5 block text-xs font-semibold text-[#4E566E]">同高 ProjectId</span><input value={draft.projectId} onChange={e => changeDraft(event.id, { projectId: e.target.value })} maxLength={120} placeholder="开启前必须填写" className="min-h-11 w-full rounded-2xl liquid-glass-field px-3.5 text-sm font-medium text-[#1A1F2C] outline-none" /></label>
+                    <label className="block min-w-0"><span className="mb-1.5 block text-xs font-semibold text-[#4E566E]">权限编码（逗号分隔，可选）</span><input value={draft.permissionCodes} onChange={e => changeDraft(event.id, { permissionCodes: e.target.value })} maxLength={1000} placeholder="例如 A, VIP" className="min-h-11 w-full rounded-2xl liquid-glass-field px-3.5 text-sm font-medium text-[#1A1F2C] outline-none" /></label>
                   </div>
 
                   <div data-tonggao-delivery-switches className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1">
-                    <div data-tonggao-delivery-option className="flex min-h-[76px] items-center justify-between gap-4 rounded-2xl border border-[#E5E8F0] bg-[#F7F8FB] px-4 py-3">
+                    <div data-tonggao-delivery-option className="flex min-h-[76px] items-center justify-between gap-4 liquid-subcard px-4 py-3">
                       <div className="min-w-0 flex-1">
                         <span className="block text-xs font-bold text-[#1A1F2C]">活动人员自动推送</span>
                         <span className="mt-0.5 block text-[11px] leading-relaxed text-[#7A8296]">开启后后台自动补推及同步变更</span>
@@ -408,13 +408,13 @@ export default function TonggaoAccessSettings() {
                           'inline-flex h-7 w-12 shrink-0 items-center overflow-hidden rounded-full border p-0.5 transition-colors focus:outline-none cursor-pointer',
                           draft.deliveryEnabled
                             ? 'justify-end border-[#2C3242] bg-[#2C3242]'
-                            : 'justify-start border-[#D5DAE5] bg-[#DCE0E9]',
+                            : 'justify-start border-white/80 bg-[#CBD5E1]/65',
                         )}
                       >
                         <span data-tonggao-switch-knob className="h-5.5 w-5.5 shrink-0 rounded-full bg-white shadow-sm" />
                       </button>
                     </div>
-                    <div data-tonggao-delivery-option className="flex min-h-[76px] items-center justify-between gap-4 rounded-2xl border border-[#E5E8F0] bg-[#F7F8FB] px-4 py-3">
+                    <div data-tonggao-delivery-option className="flex min-h-[76px] items-center justify-between gap-4 liquid-subcard px-4 py-3">
                       <div className="min-w-0 flex-1">
                         <span className="block text-xs font-bold text-[#1A1F2C]">赠票人员推送</span>
                         <span className="mt-0.5 block text-[11px] leading-relaxed text-[#7A8296]">默认关闭；关闭会撤销已推送赠票</span>
@@ -431,7 +431,7 @@ export default function TonggaoAccessSettings() {
                           'inline-flex h-7 w-12 shrink-0 items-center overflow-hidden rounded-full border p-0.5 transition-colors focus:outline-none cursor-pointer',
                           draft.ticketDeliveryEnabled
                             ? 'justify-end border-[#2C3242] bg-[#2C3242]'
-                            : 'justify-start border-[#D5DAE5] bg-[#DCE0E9]',
+                            : 'justify-start border-white/80 bg-[#CBD5E1]/65',
                         )}
                       >
                         <span data-tonggao-switch-knob className="h-5.5 w-5.5 shrink-0 rounded-full bg-white shadow-sm" />
@@ -439,7 +439,7 @@ export default function TonggaoAccessSettings() {
                     </div>
                   </div>
 
-                  <div data-tonggao-event-actions className="mt-4 grid w-full grid-cols-1 gap-2 border-t border-[#EFF1F6] pt-4 sm:ml-auto sm:max-w-sm sm:grid-cols-2">
+                  <div data-tonggao-event-actions className="mt-4 grid w-full grid-cols-1 gap-2 border-t border-white/65 pt-4 sm:ml-auto sm:max-w-sm sm:grid-cols-2">
                     <button data-tonggao-supplement-action className={cn(settingsSecondaryButtonClass, 'w-full px-5 text-sm')} type="button" disabled={!event.deliveryEnabled || Boolean(busyAction)} onClick={() => void supplement(event)}>{busyAction === `supplement:${event.id}` ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}手动补推</button>
                     <button data-tonggao-save-action className={cn(settingsPrimaryButtonClass, 'w-full px-5 text-sm')} type="button" disabled={Boolean(savingEventId)} onClick={() => void persistEvent(event)}>{saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}保存活动门禁</button>
                   </div>
@@ -454,18 +454,18 @@ export default function TonggaoAccessSettings() {
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div><h3 className="text-[15px] font-bold text-[#1A1F2C]">推送日志</h3><p className="mt-1 text-xs text-[#7A8296]">这里只显示遮罩姓名、工牌号和安全错误摘要，不展示证件号或密钥。</p></div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-            <select value={eventFilter} onChange={e => { setEventFilter(e.target.value); setPage(1); }} className="min-h-11 rounded-full border border-[#E2E6EE] bg-[#F7F8FB] px-3.5 text-xs font-semibold text-[#3F485C] outline-none"><option value="">全部活动</option>{events.map(event => <option key={event.id} value={event.id}>{event.title}</option>)}</select>
-            <select value={statusFilter} onChange={e => { setStatusFilter(e.target.value as TonggaoDeliveryRow['status'] | ''); setPage(1); }} className="min-h-11 rounded-full border border-[#E2E6EE] bg-[#F7F8FB] px-3.5 text-xs font-semibold text-[#3F485C] outline-none"><option value="">全部状态</option>{Object.entries(STATUS_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
+            <select value={eventFilter} onChange={e => { setEventFilter(e.target.value); setPage(1); }} className="min-h-11 rounded-full liquid-glass-field px-3.5 text-xs font-semibold text-[#3F485C] outline-none"><option value="">全部活动</option>{events.map(event => <option key={event.id} value={event.id}>{event.title}</option>)}</select>
+            <select value={statusFilter} onChange={e => { setStatusFilter(e.target.value as TonggaoDeliveryRow['status'] | ''); setPage(1); }} className="min-h-11 rounded-full liquid-glass-field px-3.5 text-xs font-semibold text-[#3F485C] outline-none"><option value="">全部状态</option>{Object.entries(STATUS_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
             <button type="button" disabled={!selectedIds.size || busyAction === 'retry'} onClick={() => void retrySelected()} className={settingsPrimaryButtonClass}>{busyAction === 'retry' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RotateCw className="h-3.5 w-3.5" />}重试选中 ({selectedIds.size})</button>
           </div>
         </div>
 
         <div className="mt-5 space-y-3 md:hidden">
           {deliveries.map(item => (
-            <article key={item.id} className="rounded-2xl border border-[#E5E8F0] bg-[#F7F8FB] p-4">
+            <article key={item.id} className="liquid-subcard p-4">
               <div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="truncate text-sm font-bold text-[#1A1F2C]">{item.subjectLabel} <span className="stat-number text-xs text-[#7A8296]">{item.userCode}</span></p><p className="mt-1 text-xs text-[#7A8296]">{events.find(event => event.id === item.eventId)?.title || '已删除活动'} · {item.population === 'ticket' ? '赠票' : '活动人员'}</p></div><span className={cn('shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold', statusTone(item.status))}>{STATUS_LABELS[item.status]}</span></div>
               {(item.safeMessage || item.safeCode) && <p className="mt-3 break-words text-xs leading-relaxed text-[#5A6275]">{item.safeMessage || item.safeCode}</p>}
-              <div className="mt-3 flex items-center justify-between border-t border-[#E5E8F0] pt-3"><span className="text-[11px] text-[#7A8296] date-number">{formatTime(item.updatedAt || item.createdAt)}</span>{item.status === 'failed' && <label className="flex min-h-11 items-center gap-2 text-xs font-semibold text-rose-700"><input type="checkbox" checked={selectedIds.has(item.id)} onChange={() => setSelectedIds(current => { const next = new Set(current); if (next.has(item.id)) next.delete(item.id); else next.add(item.id); return next; })} className="h-4 w-4 rounded border-slate-300" />选择重试</label>}</div>
+              <div className="mt-3 flex items-center justify-between border-t border-white/65 pt-3"><span className="text-[11px] text-[#7A8296] date-number">{formatTime(item.updatedAt || item.createdAt)}</span>{item.status === 'failed' && <label className="flex min-h-11 items-center gap-2 text-xs font-semibold text-rose-700"><input type="checkbox" checked={selectedIds.has(item.id)} onChange={() => setSelectedIds(current => { const next = new Set(current); if (next.has(item.id)) next.delete(item.id); else next.add(item.id); return next; })} className="h-4 w-4 rounded border-slate-300" />选择重试</label>}</div>
             </article>
           ))}
         </div>

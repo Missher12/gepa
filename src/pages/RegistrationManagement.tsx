@@ -42,8 +42,10 @@ import {
 } from '../store';
 import { recordDelete, scheduleSave, sendAudit } from '../api';
 import { CountryCodeSelect } from '../components/CountryCodeSelect';
+import DigitScroll from '../components/DigitScroll';
 import ExhibitorImportModal from '../components/ExhibitorImportModal';
 import { confirmAction } from '../components/GlobalConfirm';
+import LiquidProgressBar from '../components/LiquidProgressBar';
 import { useActiveEventId } from '../utils/activeEvent';
 import {
   buildBoothDirectory,
@@ -627,7 +629,7 @@ export default function RegistrationManagement() {
               title="批量导入展商"
               aria-label="批量导入展商"
               onClick={() => setShowImportModal(true)}
-              className="w-8 h-8 rounded-full bg-[#F1F3F7] hover:bg-[#E5E8F0] text-[#4B5568] hover:text-[#11131D] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-full liquid-glass-chip text-[#4B5568] hover:text-[#11131D] flex items-center justify-center cursor-pointer"
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
             </button>
@@ -644,33 +646,33 @@ export default function RegistrationManagement() {
         </div>
 
         {/* Search Input + '仅未领完' Toggle Pill */}
-        <div className="px-4 pb-3.5 flex items-center gap-2 border-b border-[#EEF1F8]">
+        <div className="px-4 pb-3.5 flex items-center gap-2 border-b border-white/70">
           <div className="relative flex-1 min-w-0">
-            <Search className="w-3.5 h-3.5 text-[#8D95AD] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-[#8D95AD] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
             <input
               type="text"
               value={boothSearch}
               onChange={(e) => setBoothSearch(e.target.value)}
               placeholder="搜索摊位、展商或联系人..."
-              className="w-full h-9 pl-8.5 pr-3 rounded-full bg-white border border-[#E2E6EE] text-xs text-[#11131D] placeholder:text-[#9AA3BC] outline-none focus:border-[#2C3242]/45"
+              className="w-full h-9 pl-8.5 pr-3 rounded-full liquid-glass-field text-xs text-[#11131D] placeholder:text-[#9AA3BC] outline-none"
             />
           </div>
           <button
             type="button"
             onClick={() => setOnlyUnfinished(!onlyUnfinished)}
             className={cn(
-              'h-9 px-3 rounded-full text-xs font-semibold border transition-all cursor-pointer shrink-0',
+              'h-9 px-3 rounded-full text-xs font-semibold transition-all cursor-pointer shrink-0',
               onlyUnfinished
-                ? 'nixtio-pill-dark border-transparent text-white'
-                : 'bg-[#F1F3F7] border-transparent text-[#59607A] hover:text-[#11131D]',
+                ? 'nixtio-pill-dark text-white'
+                : 'liquid-glass-chip text-[#525B72] hover:text-[#11131D]',
             )}
           >
             仅未领完
           </button>
         </div>
 
-        {/* Scrollable Booth List */}
-        <div className="flex-1 overflow-y-auto divide-y divide-[#EEF1F8]">
+        {/* Scrollable Booth List with Dual Liquid Glass Progress Bars */}
+        <div className="flex-1 overflow-y-auto p-3 flex flex-col gap-2.5">
           {filteredBooths.length === 0 ? (
             <div className="py-14 px-5 text-center flex flex-col items-center gap-2">
               <p className="text-xs font-semibold text-[#4E566E]">当前活动暂无匹配展商</p>
@@ -686,9 +688,6 @@ export default function RegistrationManagement() {
             filteredBooths.map((item) => {
               const isSelected = selectedBooth?.exhibitor.id === item.exhibitor.id;
               const avatarCount = item.attendees.filter((a) => Boolean(a.photo)).length;
-              const barPercent = item.quota > 0
-                ? Math.min(100, Math.round((item.registeredCount / item.quota) * 100))
-                : 0;
 
               return (
                 <button
@@ -702,8 +701,10 @@ export default function RegistrationManagement() {
                     triggerHaptic('selection');
                   }}
                   className={cn(
-                    'w-full px-4 py-3.5 text-left transition-colors cursor-pointer flex flex-col gap-2',
-                    isSelected ? 'bg-[#F1F3F7]/90' : 'bg-transparent hover:bg-[#F7F8FB]',
+                    'w-full px-3.5 py-3 text-left transition-all cursor-pointer flex flex-col gap-2.5 liquid-subcard',
+                    isSelected
+                      ? 'ring-1 ring-[#1F2430]/20 shadow-[0_14px_30px_-14px_rgba(48,62,126,0.28)]'
+                      : 'opacity-92 hover:opacity-100',
                   )}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -713,7 +714,7 @@ export default function RegistrationManagement() {
                           'px-2.5 py-0.5 rounded-full text-xs font-bold stat-number shrink-0',
                           isSelected
                             ? 'nixtio-pill-dark text-white'
-                            : 'bg-[#EEF1F6] text-[#373D54]',
+                            : 'liquid-glass-chip text-[#373D54]',
                         )}
                       >
                         {item.boothLabel}
@@ -722,7 +723,7 @@ export default function RegistrationManagement() {
                         {item.exhibitor.name}
                       </span>
                       {item.exhibitor.disabled && (
-                        <span className="px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-600 text-[10px] font-semibold shrink-0">
+                        <span className="px-1.5 py-0.5 rounded-full bg-rose-500/10 border border-rose-400/30 text-rose-600 text-[10px] font-semibold shrink-0">
                           已停用
                         </span>
                       )}
@@ -735,20 +736,32 @@ export default function RegistrationManagement() {
                     />
                   </div>
 
-                  {/* Registration fill progress bar (neutral graphite) */}
-                  <div className="h-1.5 w-full rounded-full bg-[#E5E8F0] overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#525E75] to-[#1F2430] transition-all duration-500"
-                      style={{ width: `${barPercent}%` }}
+                  {/* Dual Liquid Glass Gradient Progress Bars with Smooth Digit Scroll */}
+                  <div className="flex flex-col gap-2">
+                    <LiquidProgressBar
+                      label="登记进度"
+                      current={item.registeredCount}
+                      total={item.quota}
+                      kind="registration"
+                      compact
+                    />
+                    <LiquidProgressBar
+                      label="头像进度"
+                      current={avatarCount}
+                      total={item.registeredCount}
+                      kind="avatar"
+                      compact
                     />
                   </div>
 
-                  <div className="flex items-center justify-between text-[11.5px] stat-number">
-                    <span className="text-[#737B94]">
-                      名额 {item.quota} · 已登 {item.registeredCount} · 头像 {avatarCount}
+                  <div className="flex items-center justify-between text-[11px] pt-1 border-t border-white/65 stat-number">
+                    <span className="text-[#6E7790] inline-flex items-center gap-1">
+                      名额 <DigitScroll value={item.quota} className="font-semibold text-[#2C3242]" />
                     </span>
-                    <span className="font-semibold text-[#4E566E]">
-                      已领 {item.claimedCount} / 未领 {item.unclaimedCount}
+                    <span className="font-semibold text-[#4E566E] inline-flex items-center gap-1">
+                      已领 <DigitScroll value={item.claimedCount} className="text-[#1A1F2C]" />
+                      <span className="text-[#A0A8BE]">/</span>
+                      未领 <DigitScroll value={item.unclaimedCount} />
                     </span>
                   </div>
                 </button>
@@ -763,7 +776,7 @@ export default function RegistrationManagement() {
         {selectedBooth && activeEvent ? (
           <>
             {/* Exhibitor Header + Distribution Toolbar */}
-            <div className="px-5 py-4 border-b border-[#EEF1F8] flex flex-col gap-3 bg-white/55">
+            <div className="px-5 py-4 border-b border-white/70 flex flex-col gap-3 bg-white/25">
               {/* Row 1: Identity & Actions */}
               <div className="flex flex-wrap items-center justify-between gap-2.5">
                 <div className="flex flex-wrap items-center gap-2 min-w-0">
@@ -773,19 +786,19 @@ export default function RegistrationManagement() {
                   <h2 className="text-[16px] font-bold text-[#11131D] truncate">
                     {selectedBooth.exhibitor.name}
                   </h2>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#F1F3F7] border border-[#E5E8F0] text-[11px] font-semibold text-[#4B5568]">
+                  <span className="px-2.5 py-0.5 rounded-full liquid-glass-chip text-[11px] font-semibold text-[#4B5568]">
                     {selectedBooth.exhibitor.badgeCategory || selectedBooth.exhibitor.type || '展商证'}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#F1F3F7] border border-[#E5E8F0] text-[11px] font-semibold text-[#4B5568]">
+                  <span className="px-2.5 py-0.5 rounded-full liquid-glass-chip text-[11px] font-semibold text-[#4B5568]">
                     {selectedLinkMode === 'independent' ? '独立链接' : '统一链接'}
                   </span>
                   {stageInfo && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#ECEFF5] text-[11px] font-semibold text-[#2C3242]">
+                    <span className="px-2.5 py-0.5 rounded-full liquid-glass-chip text-[11px] font-semibold text-[#2C3242]">
                       {stageInfo.label}
                     </span>
                   )}
                   {selectedBooth.exhibitor.disabled && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-[11px] font-semibold text-rose-600">
+                    <span className="px-2.5 py-0.5 rounded-full bg-rose-500/10 border border-rose-400/30 text-[11px] font-semibold text-rose-600">
                       入口已停用
                     </span>
                   )}
@@ -796,7 +809,7 @@ export default function RegistrationManagement() {
                   <button
                     type="button"
                     onClick={() => copyText(selectedUrl, '已复制完整展商登记链接')}
-                    className="h-8.5 px-3 rounded-full bg-white hover:bg-[#F1F3F7] border border-[#DCE2EE] text-xs font-semibold text-[#2C3242] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="h-8.5 px-3 rounded-full liquid-glass-chip text-xs font-semibold text-[#2C3242] inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Link2 className="w-3.5 h-3.5 text-[#4B5568]" />
                     <span>复制链接</span>
@@ -804,7 +817,7 @@ export default function RegistrationManagement() {
                   <button
                     type="button"
                     onClick={() => copyText(buildExhibitorInviteMessage(activeEvent, selectedBooth.exhibitor, selectedUrl), '已复制完整登记邀请信息')}
-                    className="h-8.5 px-3 rounded-full bg-white hover:bg-[#F1F3F7] border border-[#DCE2EE] text-xs font-semibold text-[#2C3242] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="h-8.5 px-3 rounded-full liquid-glass-chip text-xs font-semibold text-[#2C3242] inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5 text-[#4B5568]" />
                     <span>邀请信息</span>
@@ -812,7 +825,7 @@ export default function RegistrationManagement() {
                   <button
                     type="button"
                     onClick={() => setQrModalExhibitor(selectedBooth.exhibitor)}
-                    className="h-8.5 px-3 rounded-full bg-white hover:bg-[#F1F3F7] border border-[#DCE2EE] text-xs font-semibold text-[#2C3242] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="h-8.5 px-3 rounded-full liquid-glass-chip text-xs font-semibold text-[#2C3242] inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <QrCode className="w-3.5 h-3.5 text-[#4B5568]" />
                     <span>二维码</span>
@@ -821,7 +834,7 @@ export default function RegistrationManagement() {
                     href={selectedUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="h-8.5 px-3 rounded-full bg-white hover:bg-[#F1F3F7] border border-[#DCE2EE] text-xs font-semibold text-[#2C3242] inline-flex items-center gap-1.5 transition-colors"
+                    className="h-8.5 px-3 rounded-full liquid-glass-chip text-xs font-semibold text-[#2C3242] inline-flex items-center gap-1.5"
                   >
                     <ExternalLink className="w-3.5 h-3.5 text-[#4B5568]" />
                     <span className="hidden xl:inline">登记页</span>
@@ -842,7 +855,7 @@ export default function RegistrationManagement() {
                       type="button"
                       aria-label="更多展商操作"
                       onClick={() => setOpenExhibitorMenu((v) => !v)}
-                      className="w-8.5 h-8.5 rounded-full bg-[#F1F3F7] hover:bg-[#E5E8F0] text-[#4B5568] hover:text-[#11131D] flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-8.5 h-8.5 rounded-full liquid-glass-chip text-[#4B5568] hover:text-[#11131D] flex items-center justify-center cursor-pointer"
                     >
                       <MoreHorizontal className="w-4 h-4" />
                     </button>
@@ -863,7 +876,7 @@ export default function RegistrationManagement() {
                                 setOpenExhibitorMenu(false);
                                 copyText(getExhibitorPassword(selectedBooth.exhibitor), '已复制商务密码');
                               }}
-                              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#11131D] hover:bg-[#F1F3F7] cursor-pointer"
+                              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#11131D] hover:bg-white/70 cursor-pointer"
                             >
                               <KeyRound className="w-3.5 h-3.5 text-[#4B5568]" />
                               <span>复制商务密码</span>
@@ -875,7 +888,7 @@ export default function RegistrationManagement() {
                                 setQuotaInput(String(selectedBooth.quota));
                                 setQuotaModalExhibitor(selectedBooth.exhibitor);
                               }}
-                              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#11131D] hover:bg-[#F1F3F7] cursor-pointer"
+                              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#11131D] hover:bg-white/70 cursor-pointer"
                             >
                               <SlidersHorizontal className="w-3.5 h-3.5 text-[#4B5568]" />
                               <span>调整登记名额</span>
@@ -883,7 +896,7 @@ export default function RegistrationManagement() {
                             <button
                               type="button"
                               onClick={() => openEditExhibitorModal(selectedBooth.exhibitor)}
-                              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#11131D] hover:bg-[#F1F3F7] cursor-pointer"
+                              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#11131D] hover:bg-white/70 cursor-pointer"
                             >
                               <Edit2 className="w-3.5 h-3.5 text-[#4B5568]" />
                               <span>编辑展商档案</span>
@@ -891,16 +904,16 @@ export default function RegistrationManagement() {
                             <button
                               type="button"
                               onClick={() => void handleResetPassword(selectedBooth.exhibitor)}
-                              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#11131D] hover:bg-[#F1F3F7] cursor-pointer"
+                              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#11131D] hover:bg-white/70 cursor-pointer"
                             >
                               <RefreshCw className="w-3.5 h-3.5 text-[#4B5568]" />
                               <span>重置商务密码</span>
                             </button>
-                            <div className="h-px bg-[#EEF1F6] my-0.5" />
+                            <div className="h-px bg-white/70 my-0.5" />
                             <button
                               type="button"
                               onClick={() => void handleToggleDisableExhibitor(selectedBooth.exhibitor)}
-                              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer"
+                              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50/70 cursor-pointer"
                             >
                               <Ban className="w-3.5 h-3.5" />
                               <span>{selectedBooth.exhibitor.disabled ? '恢复登记入口' : '停用登记入口'}</span>
@@ -913,8 +926,8 @@ export default function RegistrationManagement() {
                 </div>
               </div>
 
-              {/* Row 2: Masked Credentials & Progress Counters */}
-              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[#F0F2F7] text-xs">
+              {/* Row 2: Masked Credentials & Dual Liquid Glass Progress Summary */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-white/65 text-xs">
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[#4E566E]">
                   <span>
                     主联系人：<strong className="text-[#11131D]">{selectedBooth.exhibitor.contactName || '未填'}</strong>
@@ -935,63 +948,71 @@ export default function RegistrationManagement() {
                   <button
                     type="button"
                     onClick={() => toggleRevealSensitive(selectedBooth.exhibitor)}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F1F3F7] hover:bg-[#E5E8F0] text-[#3F485C] font-semibold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full liquid-glass-chip text-[#3F485C] font-semibold cursor-pointer"
                   >
                     {selectedSensitiveRevealed ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
                     <span>{selectedSensitiveRevealed ? '隐藏明文' : '查看明文'}</span>
                   </button>
                 </div>
 
-                {/* Quota / Registered / Remaining / Avatar + Status Tabs */}
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <div className="flex items-center gap-2 text-[11.5px] text-[#59607A] stat-number">
-                    <span>名额 <strong className="text-[#11131D]">{selectedBooth.quota}</strong></span>
-                    <span>·</span>
-                    <span>已登 <strong className="text-[#11131D]">{selectedBooth.registeredCount}</strong></span>
-                    <span>·</span>
-                    <span>剩余 <strong className="text-[#11131D]">{selectedRemaining}</strong></span>
-                    <span>·</span>
-                    <span>头像 <strong className="text-[#11131D]">{selectedAvatarDoneCount}</strong></span>
-                  </div>
+                {/* Status Filter Segmented Control */}
+                <div role="tablist" aria-label="领证状态筛选" className="p-0.5 rounded-full liquid-glass-track flex items-center gap-0.5">
+                  {[
+                    { key: 'all' as const, label: '全部' },
+                    { key: 'unclaimed' as const, label: '未领取' },
+                    { key: 'claimed' as const, label: '已领取' },
+                  ].map((tab) => {
+                    const active = statusTab === tab.key;
+                    return (
+                      <button
+                        key={tab.key}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => {
+                          setStatusTab(tab.key);
+                          setPage(1);
+                        }}
+                        className={cn(
+                          'px-3 py-1 rounded-full text-[11.5px] transition-all cursor-pointer',
+                          active
+                            ? 'bg-white/95 text-[#11131D] font-semibold shadow-xs'
+                            : 'text-[#64748B] hover:text-[#11131D] font-medium',
+                        )}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
-                  <div role="tablist" aria-label="领证状态筛选" className="p-0.5 rounded-full bg-[#F1F3F7] flex items-center gap-0.5">
-                    {[
-                      { key: 'all' as const, label: '全部' },
-                      { key: 'unclaimed' as const, label: '未领取' },
-                      { key: 'claimed' as const, label: '已领取' },
-                    ].map((tab) => {
-                      const active = statusTab === tab.key;
-                      return (
-                        <button
-                          key={tab.key}
-                          type="button"
-                          role="tab"
-                          aria-selected={active}
-                          onClick={() => {
-                            setStatusTab(tab.key);
-                            setPage(1);
-                          }}
-                          className={cn(
-                            'px-3 py-1 rounded-full text-[11.5px] transition-all cursor-pointer',
-                            active
-                              ? 'bg-white text-[#11131D] font-semibold shadow-xs'
-                              : 'text-[#64748B] hover:text-[#11131D] font-medium',
-                          )}
-                        >
-                          {tab.label}
-                        </button>
-                      );
-                    })}
-                  </div>
+              {/* Row 3: Compact Dual Progress Bars inside Transparent Liquid Subcards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="liquid-subcard px-3.5 py-2.5">
+                  <LiquidProgressBar
+                    label="登记进度"
+                    current={selectedBooth.registeredCount}
+                    total={selectedBooth.quota}
+                    kind="registration"
+                  />
+                </div>
+                <div className="liquid-subcard px-3.5 py-2.5">
+                  <LiquidProgressBar
+                    label="头像进度"
+                    current={selectedAvatarDoneCount}
+                    total={selectedBooth.registeredCount}
+                    kind="avatar"
+                  />
                 </div>
               </div>
             </div>
 
             {/* Optional Batch Selection Strip */}
             {selectedSigneeIds.length > 0 && (
-              <div className="px-5 py-2.5 bg-[#F1F3F7] border-b border-[#E2E6EE] flex items-center justify-between gap-2 text-xs">
+              <div className="px-5 py-2.5 bg-white/45 backdrop-blur-md border-b border-white/75 flex items-center justify-between gap-2 text-xs">
                 <span className="font-semibold text-[#1A1F2C] stat-number">
-                  已勾选 {selectedSigneeIds.length} 名登记人员
+                  已勾选 <DigitScroll value={selectedSigneeIds.length} /> 名登记人员
                 </span>
                 <div className="flex items-center gap-2">
                   <button
@@ -1004,7 +1025,7 @@ export default function RegistrationManagement() {
                   <button
                     type="button"
                     onClick={() => setSelectedSigneeIds([])}
-                    className="px-3 py-1 rounded-full bg-white text-[#59607A] border border-[#DCE2EE] font-semibold cursor-pointer"
+                    className="px-3 py-1 rounded-full liquid-glass-chip text-[#59607A] font-semibold cursor-pointer"
                   >
                     取消
                   </button>
@@ -1051,7 +1072,7 @@ export default function RegistrationManagement() {
                           key={person.id}
                           className={cn(
                             'transition-colors',
-                            checked ? 'bg-[#F1F3F7]/85' : 'hover:bg-[#F7F8FB]',
+                            checked ? 'bg-white/60' : 'hover:bg-white/45',
                           )}
                         >
                           <td className="pl-5 py-3.5 align-middle">
@@ -1074,7 +1095,7 @@ export default function RegistrationManagement() {
                                   className="w-10 h-10 rounded-full object-cover border border-white shadow-xs shrink-0"
                                 />
                               ) : (
-                                <div className="w-10 h-10 rounded-full bg-[#ECEFF5] text-[#64748B] flex items-center justify-center text-[11px] font-semibold shrink-0">
+                                <div className="w-10 h-10 rounded-full liquid-icon-tile text-[#64748B] flex items-center justify-center text-[11px] font-semibold shrink-0">
                                   待拍
                                 </div>
                               )}
@@ -1084,7 +1105,7 @@ export default function RegistrationManagement() {
                                     {person.name}
                                   </p>
                                   {person.isPrimaryContact && (
-                                    <span className="px-1.5 py-0.5 rounded-full bg-[#ECEFF5] text-[#3F485C] text-[10px] font-semibold shrink-0">
+                                    <span className="px-1.5 py-0.5 rounded-full liquid-glass-chip text-[#3F485C] text-[10px] font-semibold shrink-0">
                                       主联系人
                                     </span>
                                   )}
@@ -1321,11 +1342,11 @@ export default function RegistrationManagement() {
                 </div>
 
                 <div className="p-6 flex flex-col items-center gap-4">
-                  <div className="p-4 rounded-[22px] bg-white border border-[#E5E8F0] shadow-xs">
+                  <div className="p-4 liquid-subcard">
                     <QRCodeSVG value={url} size={168} level="M" fgColor="#11131D" />
                   </div>
 
-                  <div className="w-full rounded-2xl bg-[#F5F7FA] border border-[#E6E9F2] p-3.5 text-xs text-[#3F485C] space-y-1.5 stat-number">
+                  <div className="w-full liquid-subcard p-3.5 text-xs text-[#3F485C] space-y-1.5 stat-number">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[#7A8296]">展位名称</span>
                       <span className="font-semibold text-[#11131D]">{qrModalExhibitor.name}</span>
@@ -1342,9 +1363,9 @@ export default function RegistrationManagement() {
                       <span className="text-[#7A8296]">唯一商务密码</span>
                       <span className="font-bold text-[#11131D] tracking-wide">{pwd}</span>
                     </div>
-                    <div className="pt-1.5 border-t border-[#E6E9F2]">
+                    <div className="pt-1.5 border-t border-white/65">
                       <span className="text-[#7A8296] block mb-1">外部登记 URL</span>
-                      <p className="text-[11px] text-[#2C3242] break-all bg-white rounded-xl px-2.5 py-1.5 border border-[#E5E8F0]">
+                      <p className="text-[11px] text-[#2C3242] break-all liquid-glass-field rounded-xl px-2.5 py-1.5">
                         {url}
                       </p>
                     </div>
@@ -1354,14 +1375,14 @@ export default function RegistrationManagement() {
                     <button
                       type="button"
                       onClick={() => copyText(url, '已复制完整登记链接')}
-                      className="py-2.5 rounded-full bg-white hover:bg-[#F1F3F7] border border-[#DCE2EE] text-[#11131D] text-xs font-semibold cursor-pointer"
+                      className="py-2.5 rounded-full liquid-glass-chip text-[#11131D] text-xs font-semibold cursor-pointer"
                     >
                       复制登记链接
                     </button>
                     <button
                       type="button"
                       onClick={() => copyText(pwd, '已复制商务密码')}
-                      className="py-2.5 rounded-full bg-white hover:bg-[#F1F3F7] border border-[#DCE2EE] text-[#11131D] text-xs font-semibold cursor-pointer"
+                      className="py-2.5 rounded-full liquid-glass-chip text-[#11131D] text-xs font-semibold cursor-pointer"
                     >
                       复制商务密码
                     </button>
@@ -1376,7 +1397,7 @@ export default function RegistrationManagement() {
                       href={url}
                       target="_blank"
                       rel="noreferrer"
-                      className="py-2.5 rounded-full bg-[#F1F3F7] hover:bg-[#E5E8F0] text-[#11131D] text-xs font-semibold text-center"
+                      className="py-2.5 rounded-full liquid-glass-chip text-[#11131D] text-xs font-semibold text-center"
                     >
                       查看登记页面
                     </a>

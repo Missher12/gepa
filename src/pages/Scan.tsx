@@ -710,12 +710,12 @@ export default function Scan() {
 
         {/* Right: Records */}
         <div ref={recordsPanelRef} className="nixtio-card rounded-[26px] flex flex-col relative w-full shrink-0 overflow-hidden lg:min-h-0 lg:flex-1">
-          <div className="hidden lg:flex p-4 border-b border-[#E6E9F5] flex-col 2xl:flex-row 2xl:items-center justify-between gap-3 bg-white/85 text-[#11131D]">
+          <div className="hidden lg:flex p-4 border-b border-white/75 flex-col 2xl:flex-row 2xl:items-center justify-between gap-3 bg-white/35 text-[#11131D]">
             <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full min-w-0 2xl:flex-1">
               <select 
                 value={selectedEventId}
                 onChange={(e) => setSelectedEventId(e.target.value)}
-                className="w-full sm:w-48 xl:w-56 shrink-0 bg-[#F8F9FE] border border-[#E6E9F5] text-slate-800 focus:border-indigo-500 focus:bg-white rounded-full text-sm font-medium px-4 py-2 outline-none transition-all appearance-none cursor-pointer truncate"
+                className="w-full sm:w-48 xl:w-56 shrink-0 liquid-glass-field text-slate-800 rounded-full text-sm font-medium px-4 py-2 outline-none appearance-none cursor-pointer truncate"
               >
                 <option value="">全部活动</option>
                 {eventsData.map(e => (
@@ -729,7 +729,7 @@ export default function Scan() {
                   placeholder="搜索核销记录..." 
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 bg-[#F8F9FE] border border-[#E6E9F5] text-slate-800 focus:border-indigo-500 focus:bg-white rounded-full text-sm outline-none transition-all font-medium"
+                  className="w-full pl-10 pr-4 py-2 liquid-glass-field text-slate-800 rounded-full text-sm outline-none font-medium"
                 />
               </div>
             </div>
@@ -740,18 +740,18 @@ export default function Scan() {
                   title="清理过期记录"
                   onClick={handleCleanupExpired}
                   disabled={isCleaningExpired || Boolean(deletingRecordId) || expiredCleanupIds.length === 0}
-                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3.5 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-100 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400"
+                  className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-rose-200/80 bg-rose-50/75 px-3.5 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-100/80 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <Eraser className="h-3.5 w-3.5" />
                   清理过期记录 ({expiredCleanupIds.length})
                 </button>
               )}
-              <div className="px-3.5 py-1.5 bg-[#EEF4FF] text-[#1D4ED8] text-xs stat-number font-semibold rounded-full border border-[#CFE0FF] shrink-0 min-w-[84px] text-center">
+              <div className="px-3.5 py-1.5 liquid-glass-chip text-[#373D54] text-xs stat-number font-semibold rounded-full shrink-0 min-w-[84px] text-center">
                 多次入场: {filteredRecords.filter(r => r.status === 'success' && r.mode === '多次入场').length}
               </div>
             </div>
           </div>
-          <div className="lg:hidden border-b border-slate-100 bg-white p-3">
+          <div className="lg:hidden border-b border-white/75 bg-white/35 p-3">
             <div className="relative">
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
@@ -759,7 +759,7 @@ export default function Scan() {
                 placeholder="搜索核销记录"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-4 text-sm font-medium text-slate-800 outline-none transition-all focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                className="min-h-11 w-full rounded-full liquid-glass-field pl-9 pr-4 text-sm font-medium text-slate-800 outline-none"
               />
             </div>
             {canManageRecordCleanup && (
@@ -768,7 +768,7 @@ export default function Scan() {
                 title="清理过期记录"
                 onClick={handleCleanupExpired}
                 disabled={isCleaningExpired || Boolean(deletingRecordId) || expiredCleanupIds.length === 0}
-                className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-100 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400"
+                className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-rose-200/80 bg-rose-50/75 px-3 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-100/80 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Eraser className="h-4 w-4" />
                 清理过期记录 ({expiredCleanupIds.length})
@@ -780,19 +780,19 @@ export default function Scan() {
             title="展开扫码记录"
             aria-expanded={mobileHistoryOpen}
             onClick={() => setMobileHistoryOpen(open => !open)}
-            className="lg:hidden min-h-11 flex items-center justify-between border-b border-slate-100 bg-slate-50 px-4 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+            className="lg:hidden min-h-11 flex items-center justify-between border-b border-white/75 bg-white/35 px-4 text-sm font-semibold text-slate-700 transition-colors hover:bg-white/55"
           >
             <span>{mobileHistoryOpen ? '收起扫码记录' : `查看扫码记录 (${filteredRecords.length})`}</span>
             <ChevronDown className={`w-4 h-4 transition-transform ${mobileHistoryOpen ? 'rotate-180' : ''}`} />
           </button>
-          <div className={`${mobileHistoryOpen ? 'block' : 'hidden'} lg:block flex-1 overflow-auto bg-white/50 relative`}>
+          <div className={`${mobileHistoryOpen ? 'block' : 'hidden'} lg:block flex-1 overflow-auto bg-transparent relative`}>
             {/* Mobile Cards View */}
-            <div className="lg:hidden flex flex-col p-3 gap-2.5 bg-slate-50/70">
+            <div className="lg:hidden flex flex-col p-3 gap-2.5 bg-transparent">
               {paginatedRecords.length === 0 ? (
-                <div className="text-center py-10 text-slate-500 text-xs bg-slate-50/50 rounded-xl">暂无扫描记录</div>
+                <div className="text-center py-10 text-slate-500 text-xs liquid-subcard">暂无扫描记录</div>
               ) : (
                 paginatedRecords.map(record => (
-                  <div key={record.id} className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col gap-3 relative">
+                  <div key={record.id} className="liquid-subcard p-4 flex flex-col gap-3 relative">
                     <div className="flex justify-between items-start">
                       <div className="flex items-center gap-3">
                         {getRecordPhoto(record) ? (
@@ -845,7 +845,7 @@ export default function Scan() {
 
             {/* Desktop Table View */}
             <table className="hidden lg:table w-full text-xs text-left">
-              <thead className="bg-white border-b border-slate-100 text-[11px] text-slate-500 font-semibold sticky top-0 z-10 tracking-wider">
+              <thead className="bg-white/45 backdrop-blur-md border-b border-white/75 text-[11px] text-slate-500 font-semibold sticky top-0 z-10 tracking-wider">
                 <tr>
                   <th className="px-4 py-3.5 font-semibold whitespace-nowrap">核销信息</th>
                   <th className="px-3.5 py-3.5 font-semibold whitespace-nowrap">证件号码</th>
@@ -856,22 +856,22 @@ export default function Scan() {
                   <th className="px-3.5 py-3.5 font-semibold text-center whitespace-nowrap">操作</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100/50 bg-white">
+              <tbody className="divide-y divide-white/60 bg-transparent">
                 {paginatedRecords.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="text-center py-10 text-slate-500 text-xs bg-slate-50/50">
+                    <td colSpan={7} className="text-center py-10 text-slate-500 text-xs bg-white/20">
                       暂无扫描记录
                     </td>
                   </tr>
                 ) : (
                   paginatedRecords.map(record => (
-                    <tr key={record.id} className="hover:bg-slate-50 transition-colors">
+                    <tr key={record.id} className="hover:bg-white/45 transition-colors">
                       <td className="px-4 py-3.5 whitespace-nowrap">
                         <div className="flex items-center">
                           {getRecordPhoto(record) ? (
-                            <img src={getRecordPhoto(record)} alt="" className="w-8 h-8 rounded-full object-cover shrink-0 mr-2.5 border border-slate-100" />
+                            <img src={getRecordPhoto(record)} alt="" className="w-8 h-8 rounded-full object-cover shrink-0 mr-2.5 border border-white/85 shadow-sm" />
                           ) : (
-                            <div className="w-8 h-8 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-xs shrink-0 mr-2.5">
+                            <div className="w-8 h-8 rounded-full liquid-icon-tile flex items-center justify-center text-indigo-600 font-bold text-xs shrink-0 mr-2.5">
                               {record.name.charAt(0)}
                             </div>
                           )}
@@ -886,17 +886,17 @@ export default function Scan() {
                         {new Date(record.time).toLocaleTimeString('zh-CN', {hour: '2-digit', minute:'2-digit', second:'2-digit'})}
                       </td>
                       <td className="px-3 py-3.5 text-xs text-slate-600 text-center whitespace-nowrap">
-                        <span className={`inline-flex px-2 py-0.5 rounded-md text-[11px] font-semibold tracking-wide border ${record.mode === '多次入场' ? 'bg-indigo-50 text-indigo-600 border-indigo-100' : 'bg-orange-50 text-orange-600 border-orange-100'}`}>
+                        <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide border backdrop-blur-sm ${record.mode === '多次入场' ? 'bg-indigo-50/65 text-indigo-600 border-indigo-200/75' : 'bg-amber-50/65 text-amber-700 border-amber-200/75'}`}>
                            {record.mode === '多次入场' ? '多次入场' : '单次入场'}
                         </span>
                       </td>
                       <td className="px-3 py-3.5 text-center whitespace-nowrap">
                         {record.status === 'success' ? (
-                          <span className="inline-flex items-center justify-center gap-1 text-emerald-600 text-[11px] font-semibold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
+                          <span className="inline-flex items-center justify-center gap-1 text-emerald-700 text-[11px] font-semibold bg-emerald-50/65 px-2.5 py-0.5 rounded-full border border-emerald-200/75 backdrop-blur-sm">
                             成功
                           </span>
                         ) : (
-                           <span className="inline-flex items-center justify-center gap-1 text-rose-600 text-[11px] font-semibold bg-rose-50 px-2 py-0.5 rounded-md border border-rose-100">
+                           <span className="inline-flex items-center justify-center gap-1 text-rose-600 text-[11px] font-semibold bg-rose-50/65 px-2.5 py-0.5 rounded-full border border-rose-200/75 backdrop-blur-sm">
                             失败
                           </span>
                         )}
@@ -913,7 +913,7 @@ export default function Scan() {
                             title="删除核销记录"
                             onClick={() => handleDeleteRecord(record)}
                             disabled={Boolean(deletingRecordId) || isCleaningExpired}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-600 transition-colors hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200/75 bg-rose-50/65 text-rose-600 transition-colors hover:bg-rose-100/80 disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -930,7 +930,7 @@ export default function Scan() {
           
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="p-4 border-t border-slate-100 bg-white flex justify-between items-center text-sm sticky bottom-0">
+            <div className="p-4 border-t border-white/75 bg-white/35 backdrop-blur-md flex justify-between items-center text-sm sticky bottom-0">
               <span className="text-slate-500 font-medium text-xs stat-number">
                 共 {filteredRecords.length} 条记录
               </span>
@@ -938,17 +938,17 @@ export default function Scan() {
                 <button
                   onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-xs transition-colors"
+                  className="px-3 py-1.5 rounded-xl liquid-glass-chip text-slate-600 hover:bg-white/75 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-xs transition-colors"
                 >
                   上一页
                 </button>
-                <div className="flex items-center px-3 stat-number text-xs font-bold text-slate-700 bg-slate-50 rounded-lg">
+                <div className="flex items-center px-3 stat-number text-xs font-bold text-slate-700 liquid-glass-chip rounded-xl">
                   {currentPage} / {totalPages}
                 </div>
                 <button
                   onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                   disabled={currentPage === totalPages}
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-xs transition-colors"
+                  className="px-3 py-1.5 rounded-xl liquid-glass-chip text-slate-600 hover:bg-white/75 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-xs transition-colors"
                 >
                   下一页
                 </button>

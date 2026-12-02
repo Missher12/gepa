@@ -88,7 +88,7 @@ export default function ApiMonitor() {
         className="shrink-0"
         actions={(
           <>
-            <div className="flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold border border-[#E2E6EE] bg-[#F4F6FA] text-[#3F485C]">
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold liquid-glass-chip text-[#3F485C]">
               <span className={`w-2 h-2 rounded-full ${!telemetryAvailable ? 'bg-[#94A3B8]' : isLive ? 'bg-[#2C3242] animate-pulse' : 'bg-[#CBD5E1]'}`} />
               {!telemetryAvailable ? '监控连接中断' : isLive ? '自动刷新中' : '已暂停刷新'}
             </div>
@@ -106,7 +106,7 @@ export default function ApiMonitor() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 shrink-0">
         <div className="nixtio-card min-h-[112px] p-4 sm:p-5 rounded-[24px] flex flex-col justify-between">
           <div className="flex items-center gap-2 text-[#5A6275] font-semibold text-xs">
-            <span className="w-7 h-7 rounded-xl bg-[#F1F3F7] border border-[#E5E8F0] text-[#4B5568] flex items-center justify-center">
+            <span className="w-7 h-7 rounded-xl liquid-icon-tile text-[#4B5568] flex items-center justify-center">
               <Activity className="w-3.5 h-3.5" />
             </span>
             当前保留请求
@@ -118,7 +118,7 @@ export default function ApiMonitor() {
 
         <div className="nixtio-card min-h-[112px] p-4 sm:p-5 rounded-[24px] flex flex-col justify-between">
           <div className="flex items-center gap-2 text-[#5A6275] font-semibold text-xs">
-            <span className="w-7 h-7 rounded-xl bg-[#F1F3F7] border border-[#E5E8F0] text-[#4B5568] flex items-center justify-center">
+            <span className="w-7 h-7 rounded-xl liquid-icon-tile text-[#4B5568] flex items-center justify-center">
               <Clock className="w-3.5 h-3.5" />
             </span>
             最近 {analysisCount} 条均耗
@@ -130,7 +130,7 @@ export default function ApiMonitor() {
 
         <div className="nixtio-card min-h-[112px] p-4 sm:p-5 rounded-[24px] flex flex-col justify-between">
           <div className="flex items-center gap-2 text-[#5A6275] font-semibold text-xs">
-            <span className="w-7 h-7 rounded-xl bg-[#F1F3F7] border border-[#E5E8F0] text-[#4B5568] flex items-center justify-center">
+            <span className="w-7 h-7 rounded-xl liquid-icon-tile text-[#4B5568] flex items-center justify-center">
               <Shield className="w-3.5 h-3.5" />
             </span>
             最近 {analysisCount} 条成功率
@@ -142,7 +142,7 @@ export default function ApiMonitor() {
 
         <div className="nixtio-card min-h-[112px] p-4 sm:p-5 rounded-[24px] flex flex-col justify-between">
           <div className="flex items-center gap-2 text-[#5A6275] font-semibold text-xs">
-            <span className="w-7 h-7 rounded-xl bg-[#F1F3F7] border border-[#E5E8F0] text-[#4B5568] flex items-center justify-center">
+            <span className="w-7 h-7 rounded-xl liquid-icon-tile text-[#4B5568] flex items-center justify-center">
               <Clock className="w-3.5 h-3.5" />
             </span>
             持续运行时长
@@ -225,7 +225,7 @@ export default function ApiMonitor() {
             <h3 className="text-xs font-bold text-[#1A1F2C] flex items-center gap-2">
               <ArrowRightLeft className="w-4 h-4 text-[#4B5568]" /> 实时调用日志
             </h3>
-            <div className="inline-flex p-0.5 bg-[#F1F3F7] border border-[#E4E7EE] rounded-full">
+            <div className="inline-flex p-0.5 liquid-glass-track rounded-full">
               {([
                 { id: 'all', label: '全部' },
                 { id: 'success', label: '成功' },
@@ -242,7 +242,7 @@ export default function ApiMonitor() {
               ))}
             </div>
           </div>
-          <button type="button" onClick={() => setLogs([])} className="text-xs text-[#5A6275] font-semibold hover:text-[#1A1F2C] transition-colors bg-white border border-[#E2E6EE] px-3.5 py-1.5 rounded-full w-max cursor-pointer">
+          <button type="button" onClick={() => setLogs([])} className="text-xs text-[#5A6275] font-semibold hover:text-[#1A1F2C] liquid-glass-chip px-3.5 py-1.5 rounded-full w-max cursor-pointer">
             清空日志
           </button>
         </div>
@@ -256,8 +256,8 @@ export default function ApiMonitor() {
               <col className="w-24 sm:w-28" />
               <col className="w-20 sm:w-28" />
             </colgroup>
-            <thead className="sticky top-0 bg-white/95 z-10">
-              <tr className="text-[11px] font-semibold text-[#7A8296] border-b border-[#EFF1F6]">
+            <thead className="sticky top-0 bg-white/75 backdrop-blur-md z-10">
+              <tr className="text-[11px] font-semibold text-[#7A8296] border-b border-white/70">
                 <th className="px-4 py-3 truncate">时间</th>
                 <th className="px-4 py-3 truncate">接口路径</th>
                 <th className="px-4 py-3 truncate">状态</th>
@@ -274,14 +274,14 @@ export default function ApiMonitor() {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.18 }}
                     key={log.id}
-                    className="hover:bg-[#F7F8FB] transition-colors border-b border-[#F1F3F7] last:border-0"
+                    className="hover:bg-white/45 transition-colors border-b border-white/60 last:border-0"
                   >
                     <td className="px-4 py-3 text-xs font-medium text-[#5A6275] whitespace-nowrap truncate date-number">
                       {new Date(log.timestamp).toLocaleTimeString('zh-CN', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' })}
                     </td>
                     <td className="px-4 py-3 truncate pr-4">
                       <div className="flex items-center gap-2.5">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F1F3F7] border border-[#E4E7EE] text-[#3F485C] w-14 text-center shrink-0">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold liquid-glass-chip text-[#3F485C] w-14 text-center shrink-0">
                           {log.method}
                         </span>
                         <span className="text-xs font-medium text-[#1A1F2C] truncate stat-number">{log.path}</span>
@@ -289,11 +289,11 @@ export default function ApiMonitor() {
                     </td>
                     <td className="px-4 py-3 truncate">
                       {log.status < 400 ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#F1F3F7] text-[#2C3242] text-xs font-semibold rounded-full stat-number">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 liquid-glass-chip text-[#2C3242] text-xs font-semibold rounded-full stat-number">
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#4B5568]" /> {log.status}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-rose-50 text-rose-700 text-xs font-semibold rounded-full stat-number">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-rose-500/10 border border-rose-300/60 text-rose-700 text-xs font-semibold rounded-full stat-number">
                           <XCircle className="w-3.5 h-3.5" /> {log.status}
                         </span>
                       )}

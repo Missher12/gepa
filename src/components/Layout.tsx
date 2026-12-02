@@ -548,10 +548,10 @@ export default function Layout() {
                       setShowEventSwitcher(!showEventSwitcher);
                     }}
                     className={cn(
-                      'inline-flex items-center gap-2 h-8.5 px-3.5 rounded-full border text-xs font-semibold transition-all cursor-pointer max-w-[180px] sm:max-w-[235px] backdrop-blur-xl',
+                      'inline-flex items-center gap-2 h-8.5 px-3.5 rounded-full text-xs font-semibold transition-all cursor-pointer max-w-[180px] sm:max-w-[235px]',
                       showEventSwitcher
-                        ? 'bg-[#EEF1F7]/95 border-[#CBD2E1] text-[#11131D] shadow-[0_8px_18px_-10px_rgba(17,19,29,0.28)]'
-                        : 'bg-white/82 hover:bg-white border-[#E4E8F2] text-[#2A3042] shadow-[0_4px_12px_-8px_rgba(17,19,29,0.16)]',
+                        ? 'liquid-glass-field text-[#11131D]'
+                        : 'liquid-glass-chip text-[#2A3042]',
                     )}
                   >
                     <span className="w-2 h-2 rounded-full bg-[#4B5568] shrink-0 shadow-[0_0_0_3px_rgba(75,85,104,0.14)]" />
@@ -575,9 +575,9 @@ export default function Layout() {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: -8, scale: 0.96 }}
                           transition={{ type: 'spring', stiffness: 420, damping: 30, mass: 0.78 }}
-                          className="absolute top-full right-0 mt-2.5 w-[310px] sm:w-[348px] liquid-glass-popover rounded-[24px] overflow-hidden flex flex-col z-[120] border border-white/85"
+                          className="absolute top-full right-0 mt-2.5 w-[310px] sm:w-[348px] liquid-glass-popover rounded-[24px] overflow-hidden flex flex-col z-[120]"
                         >
-                          <div className="px-4 py-3 border-b border-[#E6E9F2]/80 bg-white/55 backdrop-blur-md flex items-center justify-between">
+                          <div className="px-4 py-3 border-b border-white/75 bg-white/35 flex items-center justify-between">
                             <div className="flex items-center gap-2">
                               <CalendarDays className="w-3.5 h-3.5 text-[#4B5568]" />
                               <span className="text-xs font-bold text-[#11131D]">切换当前活动</span>
@@ -587,7 +587,7 @@ export default function Layout() {
                             </span>
                           </div>
 
-                          <div className="max-h-[280px] overflow-y-auto p-2 flex flex-col gap-1">
+                          <div className="max-h-[280px] overflow-y-auto p-2 flex flex-col gap-1.5">
                             {eventsData.map((ev, idx) => {
                               const isCurrent = ev.id === activeEvent?.id;
                               const meta = deriveEventDirectoryMeta(ev, idx);
@@ -600,10 +600,10 @@ export default function Layout() {
                                   transition={{ delay: Math.min(idx * 0.03, 0.15), duration: 0.18 }}
                                   onClick={() => handleSelectActiveEvent(ev.id, ev.title)}
                                   className={cn(
-                                    'w-full text-left px-3 py-2.5 rounded-[16px] transition-all flex items-start justify-between gap-2.5 cursor-pointer border',
+                                    'w-full text-left px-3 py-2.5 transition-all flex items-start justify-between gap-2.5 cursor-pointer',
                                     isCurrent
-                                      ? 'bg-[#EEF1F7]/90 border-[#D5DCE8]'
-                                      : 'bg-transparent border-transparent hover:bg-white/75 hover:border-[#E6E9F2]',
+                                      ? 'liquid-subcard'
+                                      : 'rounded-[18px] border border-transparent hover:bg-white/55 hover:border-white/80',
                                   )}
                                 >
                                   <div className="min-w-0 flex-1">
@@ -624,7 +624,7 @@ export default function Layout() {
                                       当前
                                     </span>
                                   ) : (
-                                    <span className="shrink-0 mt-0.5 px-2.5 py-0.5 rounded-full bg-white/90 border border-[#E2E6F0] text-[10px] font-semibold text-[#59607A]">
+                                    <span className="shrink-0 mt-0.5 px-2.5 py-0.5 rounded-full liquid-glass-chip text-[10px] font-semibold text-[#59607A]">
                                       切换
                                     </span>
                                   )}
@@ -633,14 +633,14 @@ export default function Layout() {
                             })}
                           </div>
 
-                          <div className="px-3 py-2.5 border-t border-[#E6E9F2]/80 bg-white/55 backdrop-blur-md flex items-center justify-between gap-2">
+                          <div className="px-3 py-2.5 border-t border-white/75 bg-white/35 flex items-center justify-between gap-2">
                             <button
                               type="button"
                               onClick={() => {
                                 setShowEventSwitcher(false);
                                 navigate('/events');
                               }}
-                              className="flex-1 py-1.5 rounded-full bg-white/90 hover:bg-[#F2F4F8] border border-[#E2E6F0] text-[11px] font-semibold text-[#373D54] transition-colors cursor-pointer"
+                              className="flex-1 py-1.5 rounded-full liquid-glass-chip text-[11px] font-semibold text-[#373D54] cursor-pointer"
                             >
                               活动管理
                             </button>
@@ -698,7 +698,7 @@ export default function Layout() {
                         transition={IOS_SPRING}
                         className="absolute top-full right-0 mt-2.5 w-76 liquid-glass-popover rounded-[22px] flex flex-col z-[120] overflow-hidden"
                       >
-                        <div className="px-4 py-3 border-b border-[#E6E9F2] bg-white/60 flex items-center justify-between">
+                        <div className="px-4 py-3 border-b border-white/75 bg-white/35 flex items-center justify-between">
                           <span className="font-semibold text-[#11131D] text-xs">系统通知</span>
                           {activeEvent && (
                             <span className="text-[11px] text-[#737B94] truncate max-w-[160px]">{activeEvent.title}</span>
@@ -712,7 +712,7 @@ export default function Layout() {
                                 setShowNotifications(false);
                                 navigate('/registrations');
                               }}
-                              className="w-full text-left p-3 rounded-[16px] bg-[#F4F6FA] hover:bg-[#ECEFF5] border border-[#E2E6F0] transition-colors cursor-pointer"
+                              className="w-full text-left p-3 liquid-subcard cursor-pointer"
                             >
                               <p className="text-xs font-semibold text-[#11131D]">待领取展商证件提醒</p>
                               <p className="text-[11px] text-[#59607A] mt-0.5 stat-number">
@@ -772,7 +772,7 @@ export default function Layout() {
               transition={IOS_SPRING}
               className="relative z-10 w-full max-w-lg liquid-glass-popover rounded-[26px] overflow-hidden flex flex-col"
             >
-              <form onSubmit={handleSearchSubmit} className="flex items-center gap-2.5 px-4 py-3.5 border-b border-[#E6E9F5]">
+              <form onSubmit={handleSearchSubmit} className="flex items-center gap-2.5 px-4 py-3.5 border-b border-white/75">
                 <Search className="w-4 h-4 text-[#737B94] shrink-0" />
                 <input
                   type="text"
@@ -786,21 +786,21 @@ export default function Layout() {
                 <button
                   type="button"
                   onClick={() => setShowSearchPalette(false)}
-                  className="w-7 h-7 rounded-full bg-[#F2F4FB] hover:bg-[#E6E9F5] text-[#59607A] flex items-center justify-center cursor-pointer"
+                  className="w-7 h-7 rounded-full liquid-glass-chip text-[#59607A] flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               </form>
-              <div className="max-h-[320px] overflow-y-auto divide-y divide-[#F2F4FB]">
+              <div className="max-h-[320px] overflow-y-auto divide-y divide-white/70">
                 {searchQuery.trim() ? (
                   searchResults.length > 0 ? searchResults.map((item) => (
                     <button
                       key={item.path}
                       type="button"
                       onClick={() => handleSearchResultClick(item.path)}
-                      className="w-full text-left px-4 py-3 hover:bg-[#F8F9FE] transition-colors flex items-center gap-3 cursor-pointer"
+                      className="w-full text-left px-4 py-3 hover:bg-white/55 transition-colors flex items-center gap-3 cursor-pointer"
                     >
-                      <div className="w-8 h-8 rounded-full bg-[#EFF1FE] text-[#5E6FE0] flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-full liquid-icon-tile text-[#4B5568] flex items-center justify-center shrink-0">
                         {item.kind === 'event' ? <CalendarDays className="w-4 h-4" /> : item.kind === 'signee' ? <ClipboardList className="w-4 h-4" /> : item.kind === 'ticket' ? <Ticket className="w-4 h-4" /> : <Search className="w-4 h-4" />}
                       </div>
                       <div className="min-w-0">
@@ -818,7 +818,7 @@ export default function Layout() {
                         key={item.path}
                         type="button"
                         onClick={() => handleSearchResultClick(item.path)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F2F4FB] hover:bg-[#11131D] text-[#373D54] hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full liquid-glass-chip text-[#373D54] hover:text-[#11131D] text-xs font-semibold cursor-pointer"
                       >
                         <item.icon className="w-3.5 h-3.5" />
                         <span>{item.label}</span>
@@ -860,13 +860,13 @@ export default function Layout() {
                   type="button"
                   aria-label="关闭个人资料弹窗"
                   onClick={() => setShowProfilePopover(false)}
-                  className="w-7.5 h-7.5 rounded-full bg-[#F2F4F8] hover:bg-[#E6E9F0] text-[#59607A] hover:text-[#11131D] flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-7.5 h-7.5 rounded-full liquid-glass-chip text-[#59607A] hover:text-[#11131D] flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              <div className="flex items-center gap-3.5 p-3.5 rounded-[22px] bg-[#F5F7FB]/90 border border-[#E6E9F2]">
+              <div className="flex items-center gap-3.5 p-3.5 liquid-subcard">
                 <div className="relative w-14 h-14 rounded-full overflow-hidden bg-[#1E2230] text-white flex items-center justify-center font-bold text-base shrink-0 border-2 border-white shadow-sm">
                   {adminAvatar && !avatarErr ? (
                     <img
@@ -883,7 +883,7 @@ export default function Layout() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <p className="text-[15px] font-bold text-[#11131D] truncate">{adminName}</p>
-                    <span className="px-2 py-0.5 rounded-full bg-[#E9EDF4] text-[#373D54] text-[10px] font-semibold shrink-0">
+                    <span className="px-2 py-0.5 rounded-full liquid-glass-chip text-[#373D54] text-[10px] font-semibold shrink-0">
                       在线
                     </span>
                   </div>
@@ -892,14 +892,14 @@ export default function Layout() {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     setShowProfilePopover(false);
                     setShowProfileModal(true);
                   }}
-                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white/85 hover:bg-[#F2F4F8] border border-[#E6E9F2] text-xs font-semibold text-[#11131D] transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 liquid-subcard text-xs font-semibold text-[#11131D] cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <UserCircle2 className="w-4 h-4 text-[#4B5568]" />
@@ -912,7 +912,7 @@ export default function Layout() {
                     setShowProfilePopover(false);
                     navigate('/settings');
                   }}
-                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white/85 hover:bg-[#F2F4F8] border border-[#E6E9F2] text-xs font-semibold text-[#373D54] hover:text-[#11131D] transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 liquid-subcard text-xs font-semibold text-[#373D54] hover:text-[#11131D] cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <Settings className="w-4 h-4 text-[#4B5568]" />
@@ -921,7 +921,7 @@ export default function Layout() {
                 </button>
               </div>
 
-              <div className="pt-2 border-t border-[#E6E9F2] flex items-center gap-2">
+              <div className="pt-2 border-t border-white/75 flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => void handleSignOut()}
@@ -977,7 +977,7 @@ export default function Layout() {
                   setShowMobileMenu(false);
                   setShowSearchPalette(true);
                 }}
-                className="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#F8F9FE] border border-[#E6E9F5] text-sm text-[#737B94]"
+                className="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-full liquid-glass-field text-sm text-[#737B94]"
               >
                 <Search className="w-4 h-4 shrink-0" />
                 <span>搜索活动、展商、人员、票号...</span>
@@ -992,7 +992,7 @@ export default function Layout() {
                       'flex-[1_1_calc(50%-4px)] flex items-center gap-2.5 px-4 py-2.5 rounded-[18px] text-sm transition-colors',
                       isActive
                         ? 'nixtio-pill-dark text-white font-semibold'
-                        : 'bg-[#F8F9FE] border border-[#E6E9F5] text-[#373D54] hover:text-[#11131D] font-medium',
+                        : 'liquid-subcard text-[#373D54] hover:text-[#11131D] font-medium',
                     )}
                   >
                     <item.icon className="w-4 h-4 shrink-0" />
@@ -1007,7 +1007,7 @@ export default function Layout() {
                   setShowMobileMenu(false);
                   setShowProfileModal(true);
                 }}
-                className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[18px] bg-[#F8F9FE] border border-[#E6E9F5] text-left cursor-pointer"
+                className="w-full flex items-center gap-3 px-3.5 py-2.5 liquid-subcard text-left cursor-pointer"
               >
                 <div className="w-8 h-8 rounded-full overflow-hidden bg-[#11131D] text-white flex items-center justify-center text-xs font-bold shrink-0">
                   {adminAvatar && !avatarErr ? (

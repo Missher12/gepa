@@ -55,26 +55,26 @@ export default function AuditLog() {
 
       <section className="nixtio-card rounded-[26px] p-5 sm:p-6 flex flex-col gap-4">
         <div className="relative">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7A8296]" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7A8296] z-10 pointer-events-none" />
           <input
             type="text"
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="搜索操作类型、详情、操作人或时间..."
-            className="min-h-11 w-full rounded-2xl border border-[#E2E6EE] bg-[#F5F7FA] pl-10 pr-4 text-sm text-[#1A1F2C] outline-none transition-all placeholder:text-[#98A0B3] focus:border-[#4B5568]/45 focus:bg-white"
+            className="min-h-11 w-full rounded-2xl liquid-glass-field pl-10 pr-4 text-sm text-[#1A1F2C] outline-none placeholder:text-[#98A0B3]"
           />
         </div>
 
-        <div className="rounded-[20px] border border-[#EAEDF4] bg-white/80 overflow-hidden">
+        <div className="liquid-subcard overflow-hidden">
           {filtered.length === 0 ? (
             <p className="text-center py-12 text-[#8A92A6] text-xs font-medium">
               {search ? '没有匹配的操作记录' : '暂无操作记录'}
             </p>
           ) : (
-            <div className="divide-y divide-[#EFF1F6]">
+            <div className="divide-y divide-white/65">
               {filtered.slice(0, 200).map((log) => (
-                <div key={log.id} className="px-4 sm:px-5 py-3.5 flex items-center gap-3.5 hover:bg-[#F7F8FB] transition-colors">
-                  <div className="w-8.5 h-8.5 rounded-xl border border-[#E5E8F0] bg-[#F2F4F8] text-[#4B5568] flex items-center justify-center shrink-0">
+                <div key={log.id} className="px-4 sm:px-5 py-3.5 flex items-center gap-3.5 hover:bg-white/45 transition-colors">
+                  <div className="w-8.5 h-8.5 rounded-xl liquid-icon-tile text-[#4B5568] flex items-center justify-center shrink-0">
                     {ACTION_ICONS[log.action] || <Activity className="w-3.5 h-3.5" />}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -86,7 +86,7 @@ export default function AuditLog() {
                     </div>
                     <p className="text-xs text-[#5A6275] truncate mt-0.5">{log.detail}</p>
                   </div>
-                  <span className="text-[11px] font-semibold text-[#5A6275] bg-[#F2F4F8] border border-[#E5E8F0] px-2.5 py-1 rounded-full shrink-0">
+                  <span className="text-[11px] font-semibold text-[#5A6275] liquid-glass-chip px-2.5 py-1 rounded-full shrink-0">
                     {log.user}
                   </span>
                 </div>

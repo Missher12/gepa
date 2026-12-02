@@ -11,8 +11,8 @@ type SettingsPageHeaderProps = {
 };
 
 export const settingsPrimaryButtonClass = 'inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full nixtio-pill-dark px-5 text-sm font-semibold text-white transition-transform active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer';
-export const settingsSecondaryButtonClass = 'inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full border border-[#E2E6EE] bg-white px-4 text-xs font-semibold text-[#3F485C] shadow-xs transition-colors hover:bg-[#F4F6FA] hover:text-[#1A1F2C] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer';
-export const settingsDangerButtonClass = 'inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-4 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer';
+export const settingsSecondaryButtonClass = 'inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full liquid-glass-chip px-4 text-xs font-semibold text-[#3F485C] hover:text-[#1A1F2C] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer';
+export const settingsDangerButtonClass = 'inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full border border-rose-300/60 bg-rose-500/10 px-4 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-500/15 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer';
 
 export default function SettingsPageHeader({
   icon,
@@ -31,7 +31,7 @@ export default function SettingsPageHeader({
       )}
     >
       <div className="flex min-w-0 items-center gap-3">
-        <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#F1F3F7] border border-[#E5E8F0] text-[#4B5568]', iconClassName)}>
+        <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl liquid-icon-tile text-[#4B5568]', iconClassName)}>
           {icon}
         </div>
         <div className="min-w-0">
